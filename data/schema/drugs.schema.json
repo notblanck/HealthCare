@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "district": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "drugs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "generic": {
+            "type": "string"
+          },
+          "strengths": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "tablet",
+              "capsule",
+              "syrup",
+              "drops",
+              "inhaler",
+              "ointment",
+              "injection",
+              "sachet",
+              "gel"
+            ]
+          },
+          "brand_aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "use": {
+            "type": "string"
+          },
+          "free_at_govt": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "jan_aushadhi_mrp": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pregnancy_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sensitive": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "tb",
+                  "hiv",
+                  "mental_health"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewed_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 10
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_verified": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "needs_verification"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "generic",
+          "strengths",
+          "form",
+          "brand_aliases",
+          "use",
+          "free_at_govt",
+          "jan_aushadhi_mrp",
+          "pregnancy_note",
+          "sensitive",
+          "reviewed_by",
+          "reviewed_on",
+          "source",
+          "source_url",
+          "last_verified",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "district",
+    "note",
+    "drugs"
+  ],
+  "additionalProperties": false
+}

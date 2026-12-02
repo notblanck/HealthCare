@@ -1,0 +1,975 @@
+{
+  "district": "thiruvallur",
+  "approved_by": null,
+  "approved_on": null,
+  "excluded": [
+    {
+      "item": "je",
+      "reason": "Is JE part of the Thiruvallur schedule? Open question (PRD); left out until the DHO confirms."
+    }
+  ],
+  "rules": [
+    {
+      "id": "ncd_monthly",
+      "group": "elder",
+      "kind": "ncd_check",
+      "applies": {
+        "min_age_years": 60,
+        "confirmed_any": [
+          "diabetes",
+          "hypertension"
+        ]
+      },
+      "due": {
+        "anchor": "last_done",
+        "months": 1
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [
+        "bp",
+        "sugar_random"
+      ],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "BP and sugar check"
+    },
+    {
+      "id": "hba1c_quarterly",
+      "group": "elder",
+      "kind": "lab",
+      "applies": {
+        "min_age_years": 60,
+        "confirmed_any": [
+          "diabetes"
+        ]
+      },
+      "due": {
+        "anchor": "last_done",
+        "months": 3
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [
+        "hba1c"
+      ],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "HbA1c test"
+    },
+    {
+      "id": "eye_yearly",
+      "group": "elder",
+      "kind": "screening",
+      "applies": {
+        "min_age_years": 60,
+        "confirmed_any": [
+          "diabetes",
+          "hypertension"
+        ]
+      },
+      "due": {
+        "anchor": "last_done",
+        "years": 1
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Eye check"
+    },
+    {
+      "id": "foot_yearly",
+      "group": "elder",
+      "kind": "screening",
+      "applies": {
+        "min_age_years": 60,
+        "confirmed_any": [
+          "diabetes",
+          "hypertension"
+        ]
+      },
+      "due": {
+        "anchor": "last_done",
+        "years": 1
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Foot check"
+    },
+    {
+      "id": "refill_7d",
+      "group": "elder",
+      "kind": "refill",
+      "applies": {
+        "active_medicine": true
+      },
+      "due": {
+        "anchor": "medicine_end",
+        "days": -7
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Medicine refill"
+    },
+    {
+      "id": "preg_register",
+      "group": "pregnancy",
+      "kind": "anc",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 0
+      },
+      "window_end": {
+        "anchor": "lmp",
+        "weeks": 12
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Register the pregnancy"
+    },
+    {
+      "id": "anc1",
+      "group": "pregnancy",
+      "kind": "anc",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 0
+      },
+      "window_end": {
+        "anchor": "lmp",
+        "weeks": 12
+      },
+      "every": null,
+      "until": null,
+      "tests": [
+        "hb",
+        "bp",
+        "weight",
+        "ogtt"
+      ],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "ANC visit 1"
+    },
+    {
+      "id": "anc2",
+      "group": "pregnancy",
+      "kind": "anc",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 14
+      },
+      "window_end": {
+        "anchor": "lmp",
+        "weeks": 26
+      },
+      "every": null,
+      "until": null,
+      "tests": [
+        "hb",
+        "bp",
+        "weight"
+      ],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "ANC visit 2"
+    },
+    {
+      "id": "anc3",
+      "group": "pregnancy",
+      "kind": "anc",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 28
+      },
+      "window_end": {
+        "anchor": "lmp",
+        "weeks": 34
+      },
+      "every": null,
+      "until": null,
+      "tests": [
+        "hb",
+        "bp",
+        "weight"
+      ],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "ANC visit 3"
+    },
+    {
+      "id": "anc4",
+      "group": "pregnancy",
+      "kind": "anc",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 36
+      },
+      "window_end": {
+        "anchor": "lmp",
+        "weeks": 40
+      },
+      "every": null,
+      "until": null,
+      "tests": [
+        "hb",
+        "bp",
+        "weight"
+      ],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "ANC visit 4"
+    },
+    {
+      "id": "pmsma_day",
+      "group": "pregnancy",
+      "kind": "pmsma",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 13
+      },
+      "window_end": {
+        "anchor": "lmp",
+        "weeks": 40
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "days_of_month": [
+        9,
+        24
+      ],
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "PMSMA specialist check-up"
+    },
+    {
+      "id": "ogtt_24_28",
+      "group": "pregnancy",
+      "kind": "lab",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 24
+      },
+      "window_end": {
+        "anchor": "lmp",
+        "weeks": 28
+      },
+      "every": null,
+      "until": null,
+      "tests": [
+        "ogtt"
+      ],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Sugar test (OGTT)"
+    },
+    {
+      "id": "td1",
+      "group": "pregnancy",
+      "kind": "vaccine",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 0
+      },
+      "window_end": {
+        "anchor": "lmp",
+        "weeks": 12
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "td_preg1"
+      ],
+      "content_available": true,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Td injection 1"
+    },
+    {
+      "id": "td2",
+      "group": "pregnancy",
+      "kind": "vaccine",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "done:td1",
+        "weeks": 4
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "td_preg2"
+      ],
+      "content_available": true,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Td injection 2"
+    },
+    {
+      "id": "ifa_180",
+      "group": "pregnancy",
+      "kind": "supplement",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 13
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "daily_for_days": 180,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Iron-folic acid tablet every day (180 days)"
+    },
+    {
+      "id": "calcium",
+      "group": "pregnancy",
+      "kind": "supplement",
+      "applies": {
+        "persona": "pregnant"
+      },
+      "due": {
+        "anchor": "lmp",
+        "weeks": 13
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "daily_for_days": null,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Calcium tablet every day"
+    },
+    {
+      "id": "postnatal",
+      "group": "pregnancy",
+      "kind": "pnc",
+      "applies": {
+        "persona": "postnatal"
+      },
+      "due": {
+        "anchor": "delivery",
+        "days": 0
+      },
+      "window_end": null,
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [],
+      "content_available": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Check-ups after delivery"
+    },
+    {
+      "id": "uip_birth",
+      "group": "child",
+      "kind": "vaccine",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "days": 0
+      },
+      "window_end": {
+        "anchor": "dob",
+        "weeks": 2
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "bcg",
+        "opv0",
+        "hepb_birth"
+      ],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Birth vaccines"
+    },
+    {
+      "id": "uip_6w",
+      "group": "child",
+      "kind": "vaccine",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "weeks": 6
+      },
+      "window_end": {
+        "anchor": "dob",
+        "weeks": 10
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "opv1",
+        "penta1",
+        "rota1",
+        "fipv1",
+        "pcv1"
+      ],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "6-week vaccines"
+    },
+    {
+      "id": "uip_10w",
+      "group": "child",
+      "kind": "vaccine",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "weeks": 10
+      },
+      "window_end": {
+        "anchor": "dob",
+        "weeks": 14
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "opv2",
+        "penta2",
+        "rota2"
+      ],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "10-week vaccines"
+    },
+    {
+      "id": "uip_14w",
+      "group": "child",
+      "kind": "vaccine",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "weeks": 14
+      },
+      "window_end": {
+        "anchor": "dob",
+        "weeks": 18
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "opv3",
+        "penta3",
+        "rota3",
+        "fipv2",
+        "pcv2"
+      ],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "14-week vaccines"
+    },
+    {
+      "id": "uip_9m",
+      "group": "child",
+      "kind": "vaccine",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "months": 9
+      },
+      "window_end": {
+        "anchor": "dob",
+        "months": 12
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "mr1",
+        "pcv_booster",
+        "fipv3"
+      ],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "9–12 month vaccines"
+    },
+    {
+      "id": "uip_16m",
+      "group": "child",
+      "kind": "vaccine",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "months": 16
+      },
+      "window_end": {
+        "anchor": "dob",
+        "months": 24
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "mr2",
+        "dpt_b1",
+        "opv_booster"
+      ],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "16–24 month vaccines"
+    },
+    {
+      "id": "uip_5y",
+      "group": "child",
+      "kind": "vaccine",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "years": 5
+      },
+      "window_end": {
+        "anchor": "dob",
+        "years": 6
+      },
+      "every": null,
+      "until": null,
+      "tests": [],
+      "items": [
+        "dpt_b2"
+      ],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "5–6 year vaccine"
+    },
+    {
+      "id": "vitamin_a",
+      "group": "child",
+      "kind": "supplement",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "months": 9
+      },
+      "window_end": null,
+      "every": {
+        "months": 6
+      },
+      "until": {
+        "anchor": "dob",
+        "years": 5
+      },
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Vitamin A dose"
+    },
+    {
+      "id": "deworming",
+      "group": "child",
+      "kind": "supplement",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "years": 1
+      },
+      "window_end": null,
+      "every": {
+        "months": 6
+      },
+      "until": {
+        "anchor": "dob",
+        "years": 10
+      },
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Deworming tablet"
+    },
+    {
+      "id": "growth_monthly",
+      "group": "child",
+      "kind": "growth",
+      "applies": {
+        "max_age_years": 10
+      },
+      "due": {
+        "anchor": "dob",
+        "months": 1
+      },
+      "window_end": null,
+      "every": {
+        "months": 1
+      },
+      "until": {
+        "anchor": "dob",
+        "years": 5
+      },
+      "tests": [],
+      "items": [],
+      "content_available": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.3, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Growth check at the Anganwadi"
+    }
+  ],
+  "vaccines": [
+    {
+      "id": "bcg",
+      "name": "BCG",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "opv0",
+      "name": "OPV-0 (polio drops)",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "hepb_birth",
+      "name": "Hepatitis B birth dose",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "opv1",
+      "name": "OPV-1",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "penta1",
+      "name": "Pentavalent-1",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "rota1",
+      "name": "Rotavirus-1",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "fipv1",
+      "name": "fIPV-1",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "pcv1",
+      "name": "PCV-1",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "opv2",
+      "name": "OPV-2",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "penta2",
+      "name": "Pentavalent-2",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "rota2",
+      "name": "Rotavirus-2",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "opv3",
+      "name": "OPV-3",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "penta3",
+      "name": "Pentavalent-3",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "rota3",
+      "name": "Rotavirus-3",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "fipv2",
+      "name": "fIPV-2",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "pcv2",
+      "name": "PCV-2",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "mr1",
+      "name": "MR-1 (measles-rubella)",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "pcv_booster",
+      "name": "PCV booster",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "fipv3",
+      "name": "fIPV-3",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "mr2",
+      "name": "MR-2 (measles-rubella)",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "dpt_b1",
+      "name": "DPT booster-1",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "opv_booster",
+      "name": "OPV booster",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "dpt_b2",
+      "name": "DPT booster-2",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "td_preg1",
+      "name": "Td-1",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "td_preg2",
+      "name": "Td-2",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list. Check against the U-WIN schedule.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "conditions": {
+    "diabetes": {
+      "sensitive": false,
+      "name": "Diabetes",
+      "medicines_for": "blood sugar",
+      "worker_label": "T2DM"
+    },
+    "hypertension": {
+      "sensitive": false,
+      "name": "High blood pressure",
+      "medicines_for": "BP",
+      "worker_label": "HTN"
+    },
+    "cholesterol": {
+      "sensitive": false,
+      "name": "High cholesterol",
+      "medicines_for": "cholesterol",
+      "worker_label": "Dyslipidaemia"
+    },
+    "thyroid": {
+      "sensitive": false,
+      "name": "Low thyroid",
+      "medicines_for": "thyroid",
+      "worker_label": "Hypothyroidism"
+    },
+    "asthma_copd": {
+      "sensitive": false,
+      "name": "Asthma / COPD",
+      "medicines_for": "breathing",
+      "worker_label": "Asthma/COPD"
+    },
+    "anaemia": {
+      "sensitive": false,
+      "name": "Anaemia",
+      "medicines_for": "low blood (anaemia)",
+      "worker_label": "Anaemia"
+    },
+    "osteoarthritis": {
+      "sensitive": false,
+      "name": "Knee arthritis",
+      "medicines_for": "joint pain",
+      "worker_label": "OA"
+    },
+    "cataract": {
+      "sensitive": false,
+      "name": "Cataract",
+      "medicines_for": "eyes",
+      "worker_label": "Cataract"
+    },
+    "tb": {
+      "sensitive": true,
+      "name": "TB",
+      "medicines_for": "TB",
+      "worker_label": "TB"
+    },
+    "hiv": {
+      "sensitive": true,
+      "name": "HIV",
+      "medicines_for": "HIV",
+      "worker_label": "HIV"
+    },
+    "mental_health": {
+      "sensitive": true,
+      "name": "Mental health",
+      "medicines_for": "mental health",
+      "worker_label": "Mental health"
+    }
+  },
+  "entries": [
+    {
+      "drug": "metformin",
+      "condition": "diabetes",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (drug class → condition examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "amlodipine",
+      "condition": "hypertension",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (drug class → condition examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "telmisartan",
+      "condition": "hypertension",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (drug class → condition examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "atorvastatin",
+      "condition": "cholesterol",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (drug class → condition examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "levothyroxine",
+      "condition": "thyroid",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (drug class → condition examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "salbutamol_inh",
+      "condition": "asthma_copd",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (drug class → condition examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "glimepiride",
+      "condition": "diabetes",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "glibenclamide",
+      "condition": "diabetes",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "gliclazide",
+      "condition": "diabetes",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "insulin_human",
+      "condition": "diabetes",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "losartan",
+      "condition": "hypertension",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "hydrochlorothiazide",
+      "condition": "hypertension",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "budesonide_formoterol",
+      "condition": "asthma_copd",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "tb_4fdc",
+      "condition": "tb",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "rifampicin",
+      "condition": "tb",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "tld",
+      "condition": "hiv",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "escitalopram",
+      "condition": "mental_health",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "drug": "fluoxetine",
+      "condition": "mental_health",
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    }
+  ]
+}

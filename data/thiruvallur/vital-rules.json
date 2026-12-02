@@ -1,0 +1,373 @@
+{
+  "district": "thiruvallur",
+  "approved_by": null,
+  "approved_on": null,
+  "severity_order": [
+    "emergency",
+    "very_high",
+    "urgent",
+    "severe",
+    "high",
+    "moderate",
+    "screen_positive",
+    "overdue",
+    "mild"
+  ],
+  "rules": [
+    {
+      "id": "bp_emergency_pregnancy",
+      "version": 1,
+      "group": "pregnant",
+      "reading": "bp",
+      "when": {
+        "any": [
+          {
+            "sys_gte": 160
+          },
+          {
+            "dia_gte": 110
+          },
+          {
+            "all": [
+              {
+                "sys_gte": 140
+              },
+              {
+                "danger_signs_any": [
+                  "severe_headache",
+                  "blurred_vision"
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "dia_gte": 90
+              },
+              {
+                "danger_signs_any": [
+                  "severe_headache",
+                  "blurred_vision"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "severity": "emergency",
+      "action": {
+        "code": "call_108_102",
+        "owner": "self",
+        "due_days": 0,
+        "text": "Call 108 or 102 now."
+      },
+      "opens_danger_screen": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "Very high BP in pregnancy — emergency"
+    },
+    {
+      "id": "bp_high_pregnancy",
+      "version": 1,
+      "group": "pregnant",
+      "reading": "bp",
+      "when": {
+        "any": [
+          {
+            "sys_gte": 140
+          },
+          {
+            "dia_gte": 90
+          }
+        ]
+      },
+      "severity": "high",
+      "action": {
+        "code": "phc_same_day",
+        "owner": "worker",
+        "due_days": 0,
+        "text": "Go to the PHC today."
+      },
+      "opens_danger_screen": true,
+      "note": "Opens the danger-sign check",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "BP is high in pregnancy"
+    },
+    {
+      "id": "bp_very_high_adult",
+      "version": 1,
+      "group": "adult",
+      "reading": "bp",
+      "when": {
+        "any": [
+          {
+            "sys_gte": 180
+          },
+          {
+            "dia_gte": 110
+          }
+        ]
+      },
+      "severity": "very_high",
+      "action": {
+        "code": "phc_same_day",
+        "owner": "worker",
+        "due_days": 0,
+        "text": "Go to the PHC today."
+      },
+      "opens_danger_screen": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "BP is very high"
+    },
+    {
+      "id": "bp_high_elder",
+      "version": 1,
+      "group": "elder",
+      "reading": "bp",
+      "when": {
+        "any": [
+          {
+            "sys_gte": 140
+          },
+          {
+            "dia_gte": 90
+          }
+        ]
+      },
+      "severity": "high",
+      "action": {
+        "code": "recheck_7d",
+        "owner": "worker",
+        "due_days": 7,
+        "text": "Recheck BP within 7 days. If it is still high, visit the PHC NCD clinic."
+      },
+      "opens_danger_screen": false,
+      "first_time_action": "screen_htn_phc",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "BP is high today",
+      "first_time_text": "Probable high BP — get screened at the PHC."
+    },
+    {
+      "id": "sugar_urgent_diabetic",
+      "version": 1,
+      "group": "known_diabetic",
+      "reading": "sugar_random",
+      "when": {
+        "any": [
+          {
+            "value_gt": 300
+          },
+          {
+            "value_lt": 70
+          }
+        ]
+      },
+      "severity": "urgent",
+      "action": {
+        "code": "phc_same_day",
+        "owner": "worker",
+        "due_days": 0,
+        "text": "Go to the PHC today."
+      },
+      "opens_danger_screen": false,
+      "low_sugar_card": {
+        "below": 70,
+        "content_available": false
+      },
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "Sugar is very high or very low"
+    },
+    {
+      "id": "sugar_screen_positive",
+      "version": 1,
+      "group": "adult_not_diabetic",
+      "reading": "sugar_random",
+      "when": {
+        "value_gte": 140
+      },
+      "severity": "screen_positive",
+      "action": {
+        "code": "confirm_test_phc",
+        "owner": "self",
+        "due_days": 7,
+        "text": "Get a confirmation test at the PHC."
+      },
+      "opens_danger_screen": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "Sugar is high on screening"
+    },
+    {
+      "id": "hb_severe_pregnancy",
+      "version": 1,
+      "group": "pregnant",
+      "reading": "hb",
+      "when": {
+        "value_lt": 7
+      },
+      "severity": "severe",
+      "action": {
+        "code": "urgent_referral",
+        "owner": "worker",
+        "due_days": 0,
+        "text": "Urgent referral to the PHC."
+      },
+      "opens_danger_screen": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "Severe anaemia on screening (Hb below 7)"
+    },
+    {
+      "id": "hb_moderate_pregnancy",
+      "version": 1,
+      "group": "pregnant",
+      "reading": "hb",
+      "when": {
+        "all": [
+          {
+            "value_gte": 7
+          },
+          {
+            "value_lt": 10
+          }
+        ]
+      },
+      "severity": "moderate",
+      "action": {
+        "code": "phc_visit_iv_iron",
+        "owner": "self",
+        "due_days": 7,
+        "text": "Visit the PHC (IV iron under Anaemia-Free TN)."
+      },
+      "opens_danger_screen": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "Moderate anaemia on screening (Hb 7–9.9)"
+    },
+    {
+      "id": "hb_mild_pregnancy",
+      "version": 1,
+      "group": "pregnant",
+      "reading": "hb",
+      "when": {
+        "all": [
+          {
+            "value_gte": 10
+          },
+          {
+            "value_lt": 11
+          }
+        ]
+      },
+      "severity": "mild",
+      "action": {
+        "code": "ifa_check_recheck_4w",
+        "owner": "worker",
+        "due_days": 28,
+        "text": "Check the iron tablets are taken every day. Recheck Hb in 4 weeks."
+      },
+      "opens_danger_screen": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "Mild anaemia on screening (Hb 10–10.9)"
+    },
+    {
+      "id": "muac_sam",
+      "version": 1,
+      "group": "child_6_59m",
+      "reading": "muac",
+      "when": {
+        "value_lt": 11.5
+      },
+      "severity": "severe",
+      "action": {
+        "code": "nrc_referral",
+        "owner": "worker",
+        "due_days": 0,
+        "text": "Refer to the PHC or Nutrition Rehabilitation Centre."
+      },
+      "opens_danger_screen": false,
+      "note": "Verify Thiruvallur NRC",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "Severe acute malnutrition on screening (MUAC below 11.5 cm)"
+    },
+    {
+      "id": "muac_mam",
+      "version": 1,
+      "group": "child_6_59m",
+      "reading": "muac",
+      "when": {
+        "all": [
+          {
+            "value_gte": 11.5
+          },
+          {
+            "value_lt": 12.5
+          }
+        ]
+      },
+      "severity": "moderate",
+      "action": {
+        "code": "anganwadi_nutrition",
+        "owner": "worker",
+        "due_days": 30,
+        "text": "Anganwadi supplementary nutrition and a monthly growth check."
+      },
+      "opens_danger_screen": false,
+      "note": "Boundary at 12.5 cm needs MO confirmation",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "Moderate malnutrition on screening (MUAC 11.5–12.5 cm)"
+    },
+    {
+      "id": "reading_overdue",
+      "version": 1,
+      "group": "known_diabetic_or_htn",
+      "reading": "none_in_days",
+      "when": {
+        "days_gte": 182
+      },
+      "severity": "overdue",
+      "action": {
+        "code": "home_visit_week",
+        "owner": "worker",
+        "due_days": 7,
+        "text": "Health worker home visit this week."
+      },
+      "opens_danger_screen": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 starter rules, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "flag_text": "No BP or sugar reading in 6 months"
+    }
+  ]
+}

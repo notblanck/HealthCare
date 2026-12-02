@@ -1,0 +1,52 @@
+{
+  "modules": {
+    "doctor_erx": {
+      "enabled": false,
+      "milestone": "M6",
+      "title": "Scan doctor's QR",
+      "body": "Get a prescription straight from your PHC doctor."
+    },
+    "abha": {
+      "enabled": false,
+      "milestone": "M7",
+      "title": "Link ABHA",
+      "body": "Link your health ID and get your records."
+    },
+    "programme_sync": {
+      "enabled": false,
+      "milestone": "M8",
+      "title": "Sync with PICME / U-WIN / MTM",
+      "body": "Bring in visit and vaccine records from state systems."
+    },
+    "cmchis_card": {
+      "enabled": false,
+      "milestone": "M9",
+      "title": "My card and hospitals",
+      "body": "See your insurance card and hospitals near you."
+    },
+    "teleconsult": {
+      "enabled": false,
+      "milestone": "M10",
+      "title": "Talk to a doctor",
+      "body": "Book a consultation on eSanjeevani."
+    },
+    "payments": {
+      "enabled": false,
+      "milestone": "M11",
+      "title": "Get these medicines",
+      "body": "Find a nearby government or Jan Aushadhi pharmacy and pay with your UPI app."
+    },
+    "voice_assistant": {
+      "enabled": false,
+      "milestone": "M12",
+      "title": "Ask by voice",
+      "body": "Ask \"When is my next tablet?\" and hear the answer."
+    },
+    "district_picker": {
+      "enabled": false,
+      "milestone": "M13",
+      "title": "Other districts",
+      "body": "Scripd for other districts."
+    }
+  }
+}

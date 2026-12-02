@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "district": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_on": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "severity_order": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "emergency",
+          "very_high",
+          "urgent",
+          "severe",
+          "high",
+          "moderate",
+          "screen_positive",
+          "overdue",
+          "mild"
+        ]
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "version": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "pregnant",
+              "adult",
+              "elder",
+              "known_diabetic",
+              "adult_not_diabetic",
+              "child_6_59m",
+              "known_diabetic_or_htn"
+            ]
+          },
+          "reading": {
+            "type": "string",
+            "enum": [
+              "bp",
+              "sugar_random",
+              "hb",
+              "muac",
+              "none_in_days"
+            ]
+          },
+          "when": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "emergency",
+              "very_high",
+              "urgent",
+              "severe",
+              "high",
+              "moderate",
+              "screen_positive",
+              "overdue",
+              "mild"
+            ]
+          },
+          "flag_text": {
+            "type": "string"
+          },
+          "action": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "owner": {
+                "type": "string",
+                "enum": [
+                  "self",
+                  "caregiver",
+                  "worker"
+                ]
+              },
+              "due_days": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "owner",
+              "due_days",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "opens_danger_screen": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          },
+          "first_time_action": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "first_time_text": {
+            "type": "string"
+          },
+          "low_sugar_card": {
+            "type": "object",
+            "properties": {
+              "below": {
+                "type": "number"
+              },
+              "content_available": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "below",
+              "content_available"
+            ],
+            "additionalProperties": false
+          },
+          "source": {
+            "type": "string",
+            "minLength": 10
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_verified": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "needs_verification"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "group",
+          "reading",
+          "when",
+          "severity",
+          "flag_text",
+          "action",
+          "opens_danger_screen",
+          "source",
+          "source_url",
+          "last_verified",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "district",
+    "approved_by",
+    "approved_on",
+    "severity_order",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "sys_gte": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "sys_gte"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dia_gte": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "dia_gte"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value_gt": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value_gt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value_gte": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value_gte"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value_lt": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value_lt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "days_gte": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "days_gte"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "danger_signs_any": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              }
+            }
+          },
+          "required": [
+            "danger_signs_any"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

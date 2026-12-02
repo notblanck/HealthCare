@@ -1,0 +1,67 @@
+{
+  "district": "thiruvallur",
+  "approved_by": null,
+  "approved_on": null,
+  "groups": [
+    {
+      "id": "pregnancy",
+      "signs": [
+        "bleeding",
+        "severe_headache",
+        "blurred_vision",
+        "fits",
+        "reduced_movement",
+        "high_fever"
+      ],
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §5 guardrail 4, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "elder",
+      "signs": [
+        "chest_pain",
+        "one_sided_weakness",
+        "slurred_speech"
+      ],
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §5 guardrail 4, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "child",
+      "signs": [
+        "fast_breathing",
+        "convulsions",
+        "not_feeding",
+        "lethargy"
+      ],
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §5 guardrail 4, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    }
+  ],
+  "labels": {
+    "bleeding": "Bleeding",
+    "severe_headache": "Severe headache",
+    "blurred_vision": "Blurred vision",
+    "fits": "Fits",
+    "reduced_movement": "Baby moving less than usual",
+    "high_fever": "High fever",
+    "chest_pain": "Chest pain",
+    "one_sided_weakness": "Weakness on one side of the body",
+    "slurred_speech": "Slurred speech",
+    "fast_breathing": "Fast breathing",
+    "convulsions": "Convulsions (fits)",
+    "not_feeding": "Not feeding",
+    "lethargy": "Very sleepy or hard to wake"
+  },
+  "group_names": {
+    "pregnancy": "Pregnancy",
+    "elder": "Elders",
+    "child": "Children"
+  }
+}

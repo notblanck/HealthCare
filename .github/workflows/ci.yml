@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Data guardrails (demo build)
+        run: npm run check:data
+
+  production-data-guard:
+    # Fails while any data/ record is needs_verification (PRD guardrail 10).
+    # A production build runs the same check in `prebuild` and is blocked the same way.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Data guardrails (production build)
+        run: npm run check:data
+        env:
+          SCRIPD_BUILD: production

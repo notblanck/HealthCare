@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:data": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-data.mts",
+    "gen:schemas": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-data.mts --write-schemas",
+    "prebuild": "npm run check:data"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.130",

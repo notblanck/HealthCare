@@ -1,0 +1,1454 @@
+{
+  "district": "thiruvallur",
+  "note": "Free-at-govt flags are drafts to be confirmed against the TNMSC essential drug list. Jan Aushadhi prices are not filled in (open question).",
+  "drugs": [
+    {
+      "id": "metformin",
+      "generic": "Metformin",
+      "strengths": [
+        "500 mg",
+        "850 mg",
+        "1000 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Glycomet",
+        "Glyciphage",
+        "Obimet",
+        "Gluformin"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 (example row), from the research report of 2 Dec 2026; other fields drafted",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood sugar"
+    },
+    {
+      "id": "glimepiride",
+      "generic": "Glimepiride",
+      "strengths": [
+        "1 mg",
+        "2 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Amaryl",
+        "Glimy",
+        "Glimestar",
+        "Zoryl"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood sugar"
+    },
+    {
+      "id": "glibenclamide",
+      "generic": "Glibenclamide",
+      "strengths": [
+        "5 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Daonil",
+        "Euglucon"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood sugar"
+    },
+    {
+      "id": "gliclazide",
+      "generic": "Gliclazide",
+      "strengths": [
+        "40 mg",
+        "80 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Diamicron",
+        "Glizid",
+        "Reclide"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood sugar"
+    },
+    {
+      "id": "insulin_human",
+      "generic": "Human insulin",
+      "strengths": [
+        "40 IU/ml",
+        "100 IU/ml"
+      ],
+      "form": "injection",
+      "brand_aliases": [
+        "Actrapid",
+        "Insulatard",
+        "Mixtard",
+        "Huminsulin"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood sugar (injection)"
+    },
+    {
+      "id": "amlodipine",
+      "generic": "Amlodipine",
+      "strengths": [
+        "2.5 mg",
+        "5 mg",
+        "10 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Amlong",
+        "Amlokind",
+        "Amlopres",
+        "Stamlo",
+        "Amlodac"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood pressure"
+    },
+    {
+      "id": "telmisartan",
+      "generic": "Telmisartan",
+      "strengths": [
+        "20 mg",
+        "40 mg",
+        "80 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Telma",
+        "Telmikind",
+        "Telsartan",
+        "Tazloc"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood pressure"
+    },
+    {
+      "id": "losartan",
+      "generic": "Losartan",
+      "strengths": [
+        "25 mg",
+        "50 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Losar",
+        "Repace",
+        "Covance"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood pressure"
+    },
+    {
+      "id": "enalapril",
+      "generic": "Enalapril",
+      "strengths": [
+        "2.5 mg",
+        "5 mg",
+        "10 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Envas",
+        "Enam"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood pressure"
+    },
+    {
+      "id": "atenolol",
+      "generic": "Atenolol",
+      "strengths": [
+        "25 mg",
+        "50 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Aten",
+        "Tenormin",
+        "Betacard"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood pressure or the heart"
+    },
+    {
+      "id": "metoprolol",
+      "generic": "Metoprolol",
+      "strengths": [
+        "25 mg",
+        "50 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Met XL",
+        "Metolar",
+        "Betaloc",
+        "Prolomet"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood pressure or the heart"
+    },
+    {
+      "id": "hydrochlorothiazide",
+      "generic": "Hydrochlorothiazide",
+      "strengths": [
+        "12.5 mg",
+        "25 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Aquazide",
+        "Hydrazide"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For blood pressure"
+    },
+    {
+      "id": "atorvastatin",
+      "generic": "Atorvastatin",
+      "strengths": [
+        "10 mg",
+        "20 mg",
+        "40 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Atorva",
+        "Lipvas",
+        "Storvas",
+        "Atocor",
+        "Tonact"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "To lower cholesterol (protects the heart)"
+    },
+    {
+      "id": "aspirin_low",
+      "generic": "Aspirin (low dose)",
+      "strengths": [
+        "75 mg",
+        "150 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Ecosprin",
+        "Loprin",
+        "Delisprin"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For the heart and blood flow"
+    },
+    {
+      "id": "clopidogrel",
+      "generic": "Clopidogrel",
+      "strengths": [
+        "75 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Clopilet",
+        "Plavix",
+        "Deplatt"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For the heart and blood flow"
+    },
+    {
+      "id": "levothyroxine",
+      "generic": "Levothyroxine",
+      "strengths": [
+        "25 mcg",
+        "50 mcg",
+        "75 mcg",
+        "100 mcg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Thyronorm",
+        "Eltroxin",
+        "Thyrox"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For the thyroid"
+    },
+    {
+      "id": "salbutamol_inh",
+      "generic": "Salbutamol",
+      "strengths": [
+        "100 mcg/puff"
+      ],
+      "form": "inhaler",
+      "brand_aliases": [
+        "Asthalin",
+        "Ventorlin",
+        "Derihaler"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "Quick relief when breathless"
+    },
+    {
+      "id": "salbutamol_tab",
+      "generic": "Salbutamol",
+      "strengths": [
+        "2 mg",
+        "4 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Asthalin"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For breathlessness"
+    },
+    {
+      "id": "budesonide_formoterol",
+      "generic": "Budesonide + Formoterol",
+      "strengths": [
+        "200/6 mcg/puff",
+        "400/6 mcg/puff"
+      ],
+      "form": "inhaler",
+      "brand_aliases": [
+        "Foracort",
+        "Budamate",
+        "Symbicort"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "Controls asthma (daily)"
+    },
+    {
+      "id": "montelukast",
+      "generic": "Montelukast",
+      "strengths": [
+        "10 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Montair",
+        "Romilast",
+        "Montek"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For asthma or allergy"
+    },
+    {
+      "id": "paracetamol",
+      "generic": "Paracetamol",
+      "strengths": [
+        "500 mg",
+        "650 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Dolo",
+        "Calpol",
+        "Crocin",
+        "Pacimol",
+        "P-650"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For fever and pain"
+    },
+    {
+      "id": "paracetamol_syrup",
+      "generic": "Paracetamol",
+      "strengths": [
+        "120 mg/5 ml",
+        "250 mg/5 ml"
+      ],
+      "form": "syrup",
+      "brand_aliases": [
+        "Calpol",
+        "Crocin",
+        "Dolo"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For fever and pain in children"
+    },
+    {
+      "id": "ibuprofen",
+      "generic": "Ibuprofen",
+      "strengths": [
+        "200 mg",
+        "400 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Brufen",
+        "Ibugesic"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For pain and swelling"
+    },
+    {
+      "id": "diclofenac",
+      "generic": "Diclofenac",
+      "strengths": [
+        "50 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Voveran",
+        "Dynapar",
+        "Reactin"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For pain and swelling"
+    },
+    {
+      "id": "diclofenac_gel",
+      "generic": "Diclofenac",
+      "strengths": [
+        "1%"
+      ],
+      "form": "gel",
+      "brand_aliases": [
+        "Volini",
+        "Voveran Emulgel",
+        "Moov"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "To rub on joint or muscle pain"
+    },
+    {
+      "id": "pantoprazole",
+      "generic": "Pantoprazole",
+      "strengths": [
+        "40 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Pan",
+        "Pantocid",
+        "Pantop"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For acidity"
+    },
+    {
+      "id": "omeprazole",
+      "generic": "Omeprazole",
+      "strengths": [
+        "20 mg"
+      ],
+      "form": "capsule",
+      "brand_aliases": [
+        "Omez",
+        "Ocid"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For acidity"
+    },
+    {
+      "id": "domperidone",
+      "generic": "Domperidone",
+      "strengths": [
+        "10 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Domstal",
+        "Vomistop"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For nausea and vomiting"
+    },
+    {
+      "id": "ondansetron",
+      "generic": "Ondansetron",
+      "strengths": [
+        "4 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Emeset",
+        "Ondem",
+        "Vomikind"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For nausea and vomiting"
+    },
+    {
+      "id": "ors",
+      "generic": "Oral rehydration salts",
+      "strengths": [
+        "20.5 g sachet"
+      ],
+      "form": "sachet",
+      "brand_aliases": [
+        "Electral"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For loose motions and dehydration"
+    },
+    {
+      "id": "zinc",
+      "generic": "Zinc",
+      "strengths": [
+        "20 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Zinconia",
+        "Zinc DT"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For loose motions in children"
+    },
+    {
+      "id": "cetirizine",
+      "generic": "Cetirizine",
+      "strengths": [
+        "10 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Cetzine",
+        "Okacet",
+        "Alerid"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For allergy, sneezing, itching"
+    },
+    {
+      "id": "chlorpheniramine",
+      "generic": "Chlorpheniramine",
+      "strengths": [
+        "4 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Piriton"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For allergy and cold"
+    },
+    {
+      "id": "amoxicillin",
+      "generic": "Amoxicillin",
+      "strengths": [
+        "250 mg",
+        "500 mg"
+      ],
+      "form": "capsule",
+      "brand_aliases": [
+        "Mox",
+        "Novamox",
+        "Amoxil"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For bacterial infection (antibiotic)"
+    },
+    {
+      "id": "amoxicillin_syrup",
+      "generic": "Amoxicillin",
+      "strengths": [
+        "125 mg/5 ml",
+        "250 mg/5 ml"
+      ],
+      "form": "syrup",
+      "brand_aliases": [
+        "Mox",
+        "Novamox"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For bacterial infection in children"
+    },
+    {
+      "id": "amoxiclav",
+      "generic": "Amoxicillin + Clavulanic acid",
+      "strengths": [
+        "625 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Augmentin",
+        "Moxclav",
+        "Clavam"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For bacterial infection (antibiotic)"
+    },
+    {
+      "id": "azithromycin",
+      "generic": "Azithromycin",
+      "strengths": [
+        "250 mg",
+        "500 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Azithral",
+        "Azee",
+        "Zathrin"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For bacterial infection (antibiotic)"
+    },
+    {
+      "id": "ciprofloxacin",
+      "generic": "Ciprofloxacin",
+      "strengths": [
+        "250 mg",
+        "500 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Ciplox",
+        "Cifran"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For bacterial infection (antibiotic)"
+    },
+    {
+      "id": "cotrimoxazole",
+      "generic": "Cotrimoxazole",
+      "strengths": [
+        "480 mg",
+        "960 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Septran",
+        "Bactrim"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For bacterial infection (antibiotic)"
+    },
+    {
+      "id": "metronidazole",
+      "generic": "Metronidazole",
+      "strengths": [
+        "200 mg",
+        "400 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Flagyl",
+        "Metrogyl"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For stomach infection"
+    },
+    {
+      "id": "ifa_adult",
+      "generic": "Iron + Folic acid",
+      "strengths": [
+        "60 mg iron + 500 mcg folic acid"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "IFA",
+        "Livogen",
+        "Autrin"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "To prevent anaemia (low blood)"
+    },
+    {
+      "id": "ifa_child_tab",
+      "generic": "Iron + Folic acid (children 5–9 years)",
+      "strengths": [
+        "45 mg iron + 400 mcg folic acid"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "IFA pink"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "To prevent anaemia in children"
+    },
+    {
+      "id": "ifa_syrup",
+      "generic": "Iron + Folic acid syrup",
+      "strengths": [
+        "20 mg iron + 100 mcg folic acid per ml"
+      ],
+      "form": "syrup",
+      "brand_aliases": [
+        "IFA syrup"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "To prevent anaemia in young children"
+    },
+    {
+      "id": "folic_acid",
+      "generic": "Folic acid",
+      "strengths": [
+        "400 mcg",
+        "5 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Folvite",
+        "Folet"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For the baby's growth in early pregnancy"
+    },
+    {
+      "id": "calcium_d3",
+      "generic": "Calcium + Vitamin D3",
+      "strengths": [
+        "500 mg + 250 IU"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Shelcal",
+        "Calcimax",
+        "CCM"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For strong bones"
+    },
+    {
+      "id": "albendazole",
+      "generic": "Albendazole",
+      "strengths": [
+        "400 mg",
+        "400 mg/10 ml"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Zentel",
+        "Bandy",
+        "Albenda"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For intestinal worms"
+    },
+    {
+      "id": "vitamin_a",
+      "generic": "Vitamin A solution",
+      "strengths": [
+        "1,00,000 IU/ml"
+      ],
+      "form": "drops",
+      "brand_aliases": [],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For children's eyes and health"
+    },
+    {
+      "id": "b_complex",
+      "generic": "Vitamin B complex",
+      "strengths": [
+        "standard"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Becosules",
+        "Neurobion"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For vitamin deficiency"
+    },
+    {
+      "id": "cmc_eye_drops",
+      "generic": "Carboxymethylcellulose",
+      "strengths": [
+        "0.5%"
+      ],
+      "form": "drops",
+      "brand_aliases": [
+        "Refresh Tears",
+        "Lubistar"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For dry eyes"
+    },
+    {
+      "id": "cipro_eye_drops",
+      "generic": "Ciprofloxacin eye drops",
+      "strengths": [
+        "0.3%"
+      ],
+      "form": "drops",
+      "brand_aliases": [
+        "Ciplox eye drops"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For eye infection"
+    },
+    {
+      "id": "povidone_iodine",
+      "generic": "Povidone-iodine",
+      "strengths": [
+        "5%"
+      ],
+      "form": "ointment",
+      "brand_aliases": [
+        "Betadine"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": null,
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "To apply on wounds"
+    },
+    {
+      "id": "tb_4fdc",
+      "generic": "Isoniazid + Rifampicin + Pyrazinamide + Ethambutol (4FDC)",
+      "strengths": [
+        "75/150/400/275 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "4FDC"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": "tb",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For TB treatment"
+    },
+    {
+      "id": "isoniazid",
+      "generic": "Isoniazid",
+      "strengths": [
+        "100 mg",
+        "300 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "INH"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": "tb",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For TB treatment or prevention"
+    },
+    {
+      "id": "rifampicin",
+      "generic": "Rifampicin",
+      "strengths": [
+        "150 mg",
+        "450 mg"
+      ],
+      "form": "capsule",
+      "brand_aliases": [
+        "R-Cin",
+        "Rimactane"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": "tb",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For TB treatment"
+    },
+    {
+      "id": "tld",
+      "generic": "Tenofovir + Lamivudine + Dolutegravir (TLD)",
+      "strengths": [
+        "300/300/50 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "TLD"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": "hiv",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For ongoing treatment"
+    },
+    {
+      "id": "escitalopram",
+      "generic": "Escitalopram",
+      "strengths": [
+        "5 mg",
+        "10 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Nexito",
+        "Cipralex",
+        "Feliz S"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": "mental_health",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "As advised by your doctor"
+    },
+    {
+      "id": "fluoxetine",
+      "generic": "Fluoxetine",
+      "strengths": [
+        "20 mg"
+      ],
+      "form": "capsule",
+      "brand_aliases": [
+        "Fludac",
+        "Prodep"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": "mental_health",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "As advised by your doctor"
+    },
+    {
+      "id": "famotidine",
+      "generic": "Famotidine",
+      "strengths": [
+        "20 mg",
+        "40 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Famocid",
+        "Topcid"
+      ],
+      "free_at_govt": null,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For acidity"
+    },
+    {
+      "id": "dicyclomine",
+      "generic": "Dicyclomine",
+      "strengths": [
+        "10 mg",
+        "20 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Cyclopam",
+        "Meftal Spas"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "For stomach cramps"
+    },
+    {
+      "id": "prednisolone",
+      "generic": "Prednisolone",
+      "strengths": [
+        "5 mg",
+        "10 mg"
+      ],
+      "form": "tablet",
+      "brand_aliases": [
+        "Wysolone",
+        "Omnacortil"
+      ],
+      "free_at_govt": true,
+      "jan_aushadhi_mrp": null,
+      "pregnancy_note": "Tell your doctor if you are pregnant.",
+      "sensitive": null,
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "use": "As advised by your doctor (swelling or allergy)"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "district": "thiruvallur",
+  "note": "Fictional people only (guardrail 11). Dates are offsets from the day the seed runs, so the demo never goes stale.",
+  "areas": [
+    {
+      "id": "uthukottai_demo_area",
+      "sub_centre": "demo_hsc_uthukottai",
+      "phc": "demo_phc_uthukottai",
+      "block": "Uthukottai",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §2 personas and §7 acceptance (fictional demo people), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    }
+  ],
+  "workers": [
+    {
+      "id": "selvi",
+      "name": "Selvi",
+      "kind": "vhn",
+      "area": "uthukottai_demo_area",
+      "login": "selvi@scripd.example",
+      "sort": 1,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §2 personas and §7 acceptance (fictional demo people), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    }
+  ],
+  "households": [
+    {
+      "id": "murugan_home",
+      "area": "uthukottai_demo_area",
+      "village": "Uthukottai",
+      "login": "murugan@scripd.example",
+      "sort": 1,
+      "flags": {
+        "cmchis_card": true,
+        "pmjay_eligible": null,
+        "bpl_income": true,
+        "farmer_registered": true
+      },
+      "members": [
+        {
+          "id": "murugan",
+          "name": "Murugan",
+          "sex": "M",
+          "age_years": 67,
+          "persona": "elder",
+          "conditions_known": [
+            "diabetes",
+            "hypertension"
+          ],
+          "abha_last4": "4821",
+          "cmchis_last4": "7310"
+        },
+        {
+          "id": "valli",
+          "name": "Valli",
+          "sex": "F",
+          "age_years": 63,
+          "persona": "elder",
+          "conditions_known": [
+            "osteoarthritis",
+            "cataract"
+          ],
+          "abha_last4": "5932",
+          "cmchis_last4": "7310"
+        },
+        {
+          "id": "test_tb",
+          "name": "Test-TB (demo)",
+          "sex": "M",
+          "age_years": 40,
+          "persona": "other",
+          "conditions_known": [],
+          "note": "Fictional test member for the sensitive-condition check (PRD §7)"
+        }
+      ],
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §2 personas and §7 acceptance (fictional demo people), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "kavitha_home",
+      "area": "uthukottai_demo_area",
+      "village": "Uthukottai",
+      "login": "kavitha@scripd.example",
+      "sort": 2,
+      "flags": {
+        "cmchis_card": true,
+        "pmjay_eligible": null,
+        "bpl_income": null,
+        "farmer_registered": null
+      },
+      "members": [
+        {
+          "id": "kavitha",
+          "name": "Kavitha",
+          "sex": "F",
+          "age_years": 26,
+          "persona": "pregnant",
+          "pregnancy_weeks": 24,
+          "obstetric": "G2P1",
+          "abha_last4": "1187",
+          "rch_last4": "6604",
+          "cmchis_last4": "2259"
+        },
+        {
+          "id": "nila",
+          "name": "Nila",
+          "sex": "F",
+          "age_months": 16,
+          "persona": "child",
+          "rch_last4": "6605"
+        }
+      ],
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §2 personas and §7 acceptance (fictional demo people), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    }
+  ]
+}

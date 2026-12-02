@@ -1,0 +1,498 @@
+{
+  "district": "thiruvallur",
+  "copy_rule": "You may be eligible. Your VHN or PHC will confirm.",
+  "schemes": [
+    {
+      "id": "cmchis",
+      "groups": [
+        "elder",
+        "pregnant",
+        "child",
+        "other"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "household.cmchis_card",
+            "eq": true
+          }
+        ]
+      },
+      "benefit": {
+        "type": "cover",
+        "max_inr_per_family_per_year": 500000
+      },
+      "official_url": "https://cmchistn.com",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://cmchistn.com",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "CMCHIS (Chief Minister's Comprehensive Health Insurance Scheme)",
+      "benefit_text": "Cashless treatment at empanelled hospitals, up to ₹5 lakh per family per year.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "cmehis",
+      "groups": [
+        "elder"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "age_years",
+            "gte": 70
+          }
+        ]
+      },
+      "benefit": {
+        "type": "cover",
+        "max_inr_per_family_per_year": null
+      },
+      "official_url": "https://cmchistn.com",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://cmchistn.com",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "CMEHIS",
+      "benefit_text": "Government-paid insurance for major procedures, for people aged 70 and above (no income ceiling).",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "pmjay",
+      "groups": [
+        "elder",
+        "other"
+      ],
+      "match": {
+        "any": [
+          {
+            "fact": "household.pmjay_eligible",
+            "eq": true
+          },
+          {
+            "fact": "age_years",
+            "gte": 70
+          }
+        ]
+      },
+      "benefit": {
+        "type": "cover",
+        "max_inr_per_family_per_year": 500000
+      },
+      "official_url": "https://beneficiary.nha.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://beneficiary.nha.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "PM-JAY and Ayushman Vay Vandana",
+      "benefit_text": "₹5 lakh family health cover; the 70+ extension applies at any income.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "oap",
+      "groups": [
+        "elder"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "age_years",
+            "gte": 60
+          },
+          {
+            "fact": "household.bpl_income",
+            "eq": true
+          }
+        ]
+      },
+      "benefit": {
+        "type": "pension",
+        "monthly_inr": null
+      },
+      "official_url": "https://oap.tn.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://oap.tn.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Old-age pension (IGNOAPS / TN OAP)",
+      "benefit_text": "Monthly pension.",
+      "where": "Apply through the taluk office.",
+      "documents": null
+    },
+    {
+      "id": "uzhavar",
+      "groups": [
+        "elder",
+        "other"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "household.farmer_registered",
+            "eq": true
+          }
+        ]
+      },
+      "benefit": {
+        "type": "service"
+      },
+      "official_url": null,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Uzhavar Pathukappu Thittam",
+      "benefit_text": "Social security and old-age pension for registered farmers and agricultural labourers.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "ncd_programmes",
+      "groups": [
+        "elder"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "age_years",
+            "gte": 60
+          }
+        ]
+      },
+      "benefit": {
+        "type": "service"
+      },
+      "official_url": "https://nhm.tn.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://nhm.tn.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "NPHCE, NP-NCD and Makkalai Thedi Maruthuvam (MTM)",
+      "benefit_text": "Free geriatric OPD, BP and sugar screening, and medicines delivered home. NCD screening starts at 30; MTM medicine delivery at 45.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "mrmbs",
+      "groups": [
+        "pregnant"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "persona",
+            "eq": "pregnant"
+          },
+          {
+            "fact": "rch_registered",
+            "eq": true
+          }
+        ]
+      },
+      "benefit": {
+        "type": "staged",
+        "total_inr": 18000,
+        "includes": [
+          "PMMVY 2.0"
+        ],
+        "stages": [
+          {
+            "n": 1,
+            "kind": "kit",
+            "inr": 2000,
+            "when": {
+              "anchor": "lmp",
+              "months": 3
+            },
+            "label": "Nutrition kit — 3rd month of pregnancy"
+          },
+          {
+            "n": 2,
+            "kind": "cash",
+            "inr": 6000,
+            "when": {
+              "anchor": "lmp",
+              "months": 4
+            },
+            "label": "₹6,000 — 4th month of pregnancy"
+          },
+          {
+            "n": 3,
+            "kind": "kit",
+            "inr": 2000,
+            "when": {
+              "anchor": "lmp",
+              "months": 6
+            },
+            "label": "Nutrition kit — 6th month of pregnancy"
+          },
+          {
+            "n": 4,
+            "kind": "cash",
+            "inr": 6000,
+            "when": {
+              "anchor": "delivery",
+              "months": 4
+            },
+            "label": "₹6,000 — 4 months after delivery"
+          },
+          {
+            "n": 5,
+            "kind": "cash",
+            "inr": 2000,
+            "when": {
+              "anchor": "delivery",
+              "months": 9
+            },
+            "label": "₹2,000 — 9 months after delivery"
+          }
+        ]
+      },
+      "never_combine_with": [
+        "pmmvy"
+      ],
+      "official_url": "https://picme.tn.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://picme.tn.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Dr. Muthulakshmi Reddy Maternity Benefit (with PMMVY 2.0)",
+      "benefit_text": "Up to ₹18,000 in 5 stages, including two nutrition kits. PMMVY 2.0 is part of this benefit, not extra.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "jsy",
+      "groups": [
+        "pregnant"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "persona",
+            "eq": "pregnant"
+          }
+        ]
+      },
+      "benefit": {
+        "type": "cash_once",
+        "amounts": [
+          {
+            "key": "rural",
+            "inr": 700,
+            "label": "Rural"
+          },
+          {
+            "key": "urban",
+            "inr": 600,
+            "label": "Urban"
+          }
+        ]
+      },
+      "official_url": "https://nhm.tn.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://nhm.tn.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Janani Suraksha Yojana (JSY)",
+      "benefit_text": "₹700 (rural) or ₹600 (urban) for a delivery in a hospital.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "jssk",
+      "groups": [
+        "pregnant",
+        "child"
+      ],
+      "match": {
+        "any": [
+          {
+            "fact": "persona",
+            "eq": "pregnant"
+          },
+          {
+            "fact": "child_age_months",
+            "lt": 12
+          }
+        ]
+      },
+      "benefit": {
+        "type": "service"
+      },
+      "official_url": "https://nhm.tn.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://nhm.tn.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Janani Shishu Suraksha Karyakram (JSSK)",
+      "benefit_text": "Free delivery (normal and caesarean), medicines, tests, blood, diet, and transport both ways. Also covers sick infants under 1 year.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "pmsma",
+      "groups": [
+        "pregnant"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "persona",
+            "eq": "pregnant"
+          },
+          {
+            "fact": "pregnancy_weeks",
+            "gte": 13
+          }
+        ]
+      },
+      "benefit": {
+        "type": "service",
+        "days_of_month": [
+          9,
+          24
+        ]
+      },
+      "official_url": "https://nhm.tn.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://nhm.tn.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "PMSMA (Pradhan Mantri Surakshit Matritva Abhiyan)",
+      "benefit_text": "Free check-up by a specialist on the 9th and 24th of every month, in the 2nd and 3rd trimester.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "anaemia_mukt",
+      "groups": [
+        "pregnant",
+        "child"
+      ],
+      "match": {
+        "any": [
+          {
+            "fact": "persona",
+            "eq": "pregnant"
+          },
+          {
+            "all": [
+              {
+                "fact": "child_age_months",
+                "gte": 6
+              },
+              {
+                "fact": "child_age_months",
+                "lt": 120
+              }
+            ]
+          }
+        ]
+      },
+      "benefit": {
+        "type": "service"
+      },
+      "official_url": "https://nhm.tn.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://nhm.tn.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "Anaemia Mukt Bharat / Anaemia-Free Tamil Nadu",
+      "benefit_text": "Iron and folic acid tablets, deworming and Hb tests.",
+      "where": null,
+      "documents": null
+    },
+    {
+      "id": "poshan",
+      "groups": [
+        "pregnant",
+        "child"
+      ],
+      "match": {
+        "any": [
+          {
+            "fact": "persona",
+            "eq": "pregnant"
+          },
+          {
+            "fact": "child_age_months",
+            "lt": 72
+          }
+        ]
+      },
+      "benefit": {
+        "type": "service"
+      },
+      "official_url": "https://wcd.gov.in",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://wcd.gov.in",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "POSHAN 2.0",
+      "benefit_text": "Supplementary nutrition and growth checks.",
+      "where": "Your Anganwadi centre.",
+      "documents": null
+    },
+    {
+      "id": "rbsk",
+      "groups": [
+        "child"
+      ],
+      "match": {
+        "all": [
+          {
+            "fact": "child_age_months",
+            "lt": 216
+          }
+        ]
+      },
+      "benefit": {
+        "type": "service",
+        "facility": "gmch_tiruvallur"
+      },
+      "official_url": "https://nhm.tn.gov.in/rbsk",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": "https://nhm.tn.gov.in/rbsk",
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "RBSK (Rashtriya Bal Swasthya Karyakram)",
+      "benefit_text": "Screening for 30 conditions in children up to 18.",
+      "where": "District Early Intervention Centre, Government Medical College Hospital, Tiruvallur.",
+      "documents": null
+    },
+    {
+      "id": "ntep",
+      "groups": [
+        "elder",
+        "pregnant",
+        "child",
+        "other"
+      ],
+      "sensitive": true,
+      "match": {
+        "all": [
+          {
+            "fact": "confirmed_condition",
+            "eq": "tb"
+          }
+        ]
+      },
+      "benefit": {
+        "type": "service"
+      },
+      "official_url": null,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.1, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "name": "NTEP (National TB Elimination Programme)",
+      "benefit_text": "Free tests and medicines, and nutrition support.",
+      "where": null,
+      "documents": null
+    }
+  ]
+}

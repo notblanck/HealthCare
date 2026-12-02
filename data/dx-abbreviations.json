@@ -1,0 +1,146 @@
+{
+  "line_prefixes": [
+    "Dx",
+    "D/x",
+    "Diagnosis",
+    "Imp",
+    "Impression"
+  ],
+  "entries": [
+    {
+      "id": "t2dm",
+      "patterns": [
+        "T2DM",
+        "DM",
+        "Type 2 DM",
+        "Type II DM",
+        "Diabetes"
+      ],
+      "condition": "diabetes",
+      "sensitive": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (Dx examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "htn",
+      "patterns": [
+        "HTN",
+        "SHTN",
+        "Hypertension",
+        "High BP"
+      ],
+      "condition": "hypertension",
+      "sensitive": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (Dx examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "anaemia",
+      "patterns": [
+        "Anaemia",
+        "Anemia",
+        "IDA"
+      ],
+      "condition": "anaemia",
+      "sensitive": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (Dx examples), from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "dyslipidemia",
+      "patterns": [
+        "Dyslipidemia",
+        "Dyslipidaemia",
+        "High cholesterol"
+      ],
+      "condition": "cholesterol",
+      "sensitive": false,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "hypothyroid",
+      "patterns": [
+        "Hypothyroid",
+        "Hypothyroidism"
+      ],
+      "condition": "thyroid",
+      "sensitive": false,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "asthma_copd",
+      "patterns": [
+        "BA",
+        "Bronchial asthma",
+        "Asthma",
+        "COPD"
+      ],
+      "condition": "asthma_copd",
+      "sensitive": false,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "oa_knee",
+      "patterns": [
+        "OA knee",
+        "OA",
+        "Osteoarthritis"
+      ],
+      "condition": "osteoarthritis",
+      "sensitive": false,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "cataract",
+      "patterns": [
+        "Cataract"
+      ],
+      "condition": "cataract",
+      "sensitive": false,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    },
+    {
+      "id": "tb",
+      "patterns": [
+        "PTB",
+        "TB",
+        "Pulmonary TB",
+        "Tuberculosis"
+      ],
+      "condition": "tb",
+      "sensitive": true,
+      "source": "Drafted by the AI assistant for pharmacist / medical officer review. Not taken from an official list.",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification"
+    }
+  ],
+  "pregnancy_pattern": {
+    "regex": "G(\\d+)\\s*P(\\d+)(?:.*?(\\d{1,2})\\s*(?:wks?|weeks))?",
+    "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §3.5 (Dx examples), from the research report of 2 Dec 2026",
+    "source_url": null,
+    "last_verified": null,
+    "status": "needs_verification"
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "entries": [
+    {
+      "id": "od",
+      "kind": "frequency",
+      "patterns": [
+        "OD",
+        "QD",
+        "once daily",
+        "once a day"
+      ],
+      "value": {
+        "morning": 1,
+        "noon": 0,
+        "night": 0
+      },
+      "pictogram": "dose_1_0_0",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Once a day (morning)"
+    },
+    {
+      "id": "bd",
+      "kind": "frequency",
+      "patterns": [
+        "BD",
+        "BID",
+        "twice daily",
+        "twice a day"
+      ],
+      "value": {
+        "morning": 1,
+        "noon": 0,
+        "night": 1
+      },
+      "pictogram": "dose_1_0_1",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Twice a day (morning and night)"
+    },
+    {
+      "id": "tds",
+      "kind": "frequency",
+      "patterns": [
+        "TDS",
+        "TID",
+        "thrice daily",
+        "three times a day"
+      ],
+      "value": {
+        "morning": 1,
+        "noon": 1,
+        "night": 1
+      },
+      "pictogram": "dose_1_1_1",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Three times a day"
+    },
+    {
+      "id": "qid",
+      "kind": "frequency",
+      "patterns": [
+        "QID",
+        "QDS",
+        "four times a day"
+      ],
+      "value": null,
+      "pictogram": "dose_4",
+      "schedulable": false,
+      "note": "Four doses a day do not fit the morning / noon / night slots: always shown as 'Ask your pharmacist or VHN'",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Four times a day"
+    },
+    {
+      "id": "hs",
+      "kind": "frequency",
+      "patterns": [
+        "HS",
+        "at bedtime",
+        "at night"
+      ],
+      "value": {
+        "morning": 0,
+        "noon": 0,
+        "night": 1
+      },
+      "pictogram": "dose_0_0_1",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "At bedtime"
+    },
+    {
+      "id": "sos",
+      "kind": "frequency",
+      "patterns": [
+        "SOS",
+        "PRN",
+        "if needed",
+        "when needed"
+      ],
+      "value": {
+        "sos": true
+      },
+      "pictogram": "dose_sos",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Only when needed"
+    },
+    {
+      "id": "stat",
+      "kind": "frequency",
+      "patterns": [
+        "STAT",
+        "immediately"
+      ],
+      "value": null,
+      "pictogram": "dose_now",
+      "schedulable": false,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Once, straight away"
+    },
+    {
+      "id": "pattern",
+      "kind": "frequency",
+      "patterns": [
+        "^[0-4½](?:\\.5)?-[0-4½](?:\\.5)?-[0-4½](?:\\.5)?$"
+      ],
+      "value": {
+        "from_pattern": true
+      },
+      "pictogram": "dose_pattern",
+      "regex": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Morning – noon – night"
+    },
+    {
+      "id": "after_food",
+      "kind": "food",
+      "patterns": [
+        "A/F",
+        "AF",
+        "PC",
+        "after food",
+        "after meals"
+      ],
+      "value": "after",
+      "pictogram": "food_after",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "After food"
+    },
+    {
+      "id": "before_food",
+      "kind": "food",
+      "patterns": [
+        "B/F",
+        "BF",
+        "AC",
+        "before food",
+        "before meals"
+      ],
+      "value": "before",
+      "pictogram": "food_before",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Before food"
+    },
+    {
+      "id": "empty_stomach",
+      "kind": "food",
+      "patterns": [
+        "empty stomach",
+        "E/S"
+      ],
+      "value": "empty",
+      "pictogram": "food_empty",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "On an empty stomach"
+    },
+    {
+      "id": "days",
+      "kind": "duration",
+      "patterns": [
+        "^[x×]\\s*(\\d+)\\s*(?:d|day|days)$"
+      ],
+      "value": {
+        "unit": "days"
+      },
+      "pictogram": null,
+      "regex": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "days"
+    },
+    {
+      "id": "weeks",
+      "kind": "duration",
+      "patterns": [
+        "^[x×]\\s*(\\d+)\\s*(?:w|wk|wks|week|weeks)$"
+      ],
+      "value": {
+        "unit": "weeks"
+      },
+      "pictogram": null,
+      "regex": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "weeks"
+    },
+    {
+      "id": "months",
+      "kind": "duration",
+      "patterns": [
+        "^[x×]\\s*(\\d+)\\s*(?:m|mo|mon|month|months)$"
+      ],
+      "value": {
+        "unit": "months"
+      },
+      "pictogram": null,
+      "regex": true,
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "months"
+    },
+    {
+      "id": "tab",
+      "kind": "form",
+      "patterns": [
+        "Tab",
+        "Tab.",
+        "T."
+      ],
+      "value": "tablet",
+      "pictogram": "form_tablet",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Tablet"
+    },
+    {
+      "id": "cap",
+      "kind": "form",
+      "patterns": [
+        "Cap",
+        "Cap."
+      ],
+      "value": "capsule",
+      "pictogram": "form_capsule",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Capsule"
+    },
+    {
+      "id": "syp",
+      "kind": "form",
+      "patterns": [
+        "Syp",
+        "Syr",
+        "Syrup"
+      ],
+      "value": "syrup",
+      "pictogram": "form_syrup",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Syrup"
+    },
+    {
+      "id": "inj",
+      "kind": "form",
+      "patterns": [
+        "Inj",
+        "Inj."
+      ],
+      "value": "injection",
+      "pictogram": "form_injection",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Injection"
+    },
+    {
+      "id": "oint",
+      "kind": "form",
+      "patterns": [
+        "Oint",
+        "Ointment"
+      ],
+      "value": "ointment",
+      "pictogram": "form_ointment",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Ointment"
+    },
+    {
+      "id": "drops",
+      "kind": "form",
+      "patterns": [
+        "Drops",
+        "Gtt",
+        "E/D"
+      ],
+      "value": "drops",
+      "pictogram": "form_drops",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Drops"
+    },
+    {
+      "id": "inh",
+      "kind": "form",
+      "patterns": [
+        "Inh",
+        "Inhaler",
+        "MDI"
+      ],
+      "value": "inhaler",
+      "pictogram": "form_inhaler",
+      "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §4.4 shorthand dictionary, from the research report of 2 Dec 2026",
+      "source_url": null,
+      "last_verified": null,
+      "status": "needs_verification",
+      "label": "Inhaler"
+    }
+  ]
+}
