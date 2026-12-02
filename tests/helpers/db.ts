@@ -32,6 +32,7 @@ export async function seededDb() {
     }
   }
   await db.exec(readFileSync(join(ROOT, "seed.sql"), "utf8"));
+  await db.exec(readFileSync(join(ROOT, "seed-thiruvallur.sql"), "utf8"));
   return db;
 }
 
