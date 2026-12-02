@@ -4,67 +4,78 @@
       "sensitive": false,
       "name": "Diabetes",
       "medicines_for": "blood sugar",
-      "worker_label": "T2DM"
+      "worker_label": "T2DM",
+      "short": "Diabetes"
     },
     "hypertension": {
       "sensitive": false,
       "name": "High blood pressure",
       "medicines_for": "BP",
-      "worker_label": "HTN"
+      "worker_label": "HTN",
+      "short": "BP"
     },
     "cholesterol": {
       "sensitive": false,
       "name": "High cholesterol",
       "medicines_for": "cholesterol",
-      "worker_label": "Dyslipidaemia"
+      "worker_label": "Dyslipidaemia",
+      "short": "Cholesterol"
     },
     "thyroid": {
       "sensitive": false,
       "name": "Low thyroid",
       "medicines_for": "thyroid",
-      "worker_label": "Hypothyroidism"
+      "worker_label": "Hypothyroidism",
+      "short": "Thyroid"
     },
     "asthma_copd": {
       "sensitive": false,
       "name": "Asthma / COPD",
       "medicines_for": "breathing",
-      "worker_label": "Asthma/COPD"
+      "worker_label": "Asthma/COPD",
+      "short": "Asthma/COPD"
     },
     "anaemia": {
       "sensitive": false,
       "name": "Anaemia",
       "medicines_for": "low blood (anaemia)",
-      "worker_label": "Anaemia"
+      "worker_label": "Anaemia",
+      "short": "Anaemia"
     },
     "osteoarthritis": {
       "sensitive": false,
       "name": "Knee arthritis",
       "medicines_for": "joint pain",
-      "worker_label": "OA"
+      "worker_label": "OA",
+      "short": "Knee arthritis"
     },
     "cataract": {
       "sensitive": false,
       "name": "Cataract",
       "medicines_for": "eyes",
-      "worker_label": "Cataract"
+      "worker_label": "Cataract",
+      "short": "Cataract"
     },
     "tb": {
       "sensitive": true,
       "name": "TB",
       "medicines_for": "TB",
-      "worker_label": "TB"
+      "worker_label": "TB",
+      "short": "TB"
     },
     "hiv": {
       "sensitive": true,
       "name": "HIV",
       "medicines_for": "HIV",
-      "worker_label": "HIV"
+      "worker_label": "HIV",
+      "short": "HIV"
     },
     "mental_health": {
       "sensitive": true,
       "name": "Mental health",
       "medicines_for": "mental health",
-      "worker_label": "Mental health"
+      "worker_label": "Mental health",
+      "short": "Mental health"
     }
   },
   "entries": [

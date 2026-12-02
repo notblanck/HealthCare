@@ -6,9 +6,11 @@ create or replace function scripd_private.seed_thiruvallur() returns jsonb
 language plpgsql set search_path = '' as $seed$
 declare
   t date := scripd_private.today();
-  a uuid; w uuid; h uuid; m uuid; u uuid;
+  a uuid; w uuid; h uuid; m uuid; u uuid; rx uuid;
 begin
   perform set_config('scripd.seeding', 'on', true);
+  delete from public.actions;
+  delete from public.conditions;
   delete from public.consents;
   delete from public.audit_log;
   delete from public.profiles where role in ('beneficiary','worker');
@@ -29,11 +31,18 @@ begin
   insert into public.households (key, area_id, village, assigned_worker_id, cmchis_card, pmjay_eligible, bpl_income, farmer_registered)
   values ('murugan_home', a, 'Uthukottai', (select id from public.workers where area_id = a order by key limit 1), true, null, true, true) returning id into h;
   insert into public.patients (name, sex, birth_year, phone, household_id, persona, dob, lmp_date, edd, obstetric, abha_last4, rch_last4, cmchis_last4)
-  values ('Murugan', 'M', extract(year from ((t - interval '67 years')::date - 100)::date)::int, '+91 90000 70000', h, 'elder', ((t - interval '67 years')::date - 100)::date, null, null, null, '4821', null, '7310');
+  values ('Murugan', 'M', extract(year from ((t - interval '67 years')::date - 100)::date)::int, '+91 90000 70000', h, 'elder', ((t - interval '67 years')::date - 100)::date, null, null, null, '4821', null, '7310') returning id into m;
   insert into public.patients (name, sex, birth_year, phone, household_id, persona, dob, lmp_date, edd, obstetric, abha_last4, rch_last4, cmchis_last4)
-  values ('Valli', 'F', extract(year from ((t - interval '63 years')::date - 100)::date)::int, '+91 90000 70001', h, 'elder', ((t - interval '63 years')::date - 100)::date, null, null, null, '5932', null, '7310');
+  values ('Valli', 'F', extract(year from ((t - interval '63 years')::date - 100)::date)::int, '+91 90000 70001', h, 'elder', ((t - interval '63 years')::date - 100)::date, null, null, null, '5932', null, '7310') returning id into m;
   insert into public.patients (name, sex, birth_year, phone, household_id, persona, dob, lmp_date, edd, obstetric, abha_last4, rch_last4, cmchis_last4)
-  values ('Test-TB (demo)', 'M', extract(year from ((t - interval '40 years')::date - 100)::date)::int, '+91 90000 70002', h, 'other', ((t - interval '40 years')::date - 100)::date, null, null, null, null, null, null);
+  values ('Test-TB (demo)', 'M', extract(year from ((t - interval '40 years')::date - 100)::date)::int, '+91 90000 70002', h, 'other', ((t - interval '40 years')::date - 100)::date, null, null, null, null, null, null) returning id into m;
+  insert into public.prescriptions (code, patient_id, doctor_name, issued_on, diagnosis, source, verified, received_at, raw_text, diagnosis_written, decoder_version, sensitive, created_at)
+  values (scripd_private.new_code(), m, 'Not written', (t - 20), 'Dx: PTB', 'typed', false, ((t - 20) + time '18:00') at time zone 'Asia/Kolkata', 'Dx: PTB
+Tab 4FDC 1-0-0 empty stomach x56d', 'Dx: PTB', '1', true, ((t - 20) + time '18:00') at time zone 'Asia/Kolkata') returning id into rx;
+  insert into public.prescription_items (rx_id, position, name, strength, form, dose, morning, afternoon, night, sos, food, start_on, days, purpose, raw_line, drug_key, confidence, needs_review, sensitive)
+  values (rx, 1, 'Isoniazid + Rifampicin + Pyrazinamide + Ethambutol (4FDC)', null, 'tablet', '1 tablet', 1, 0, 0, false, 'empty', (t - 20), 56, 'For TB treatment', 'Tab 4FDC 1-0-0 empty stomach x56d', 'tb_4fdc', 1, false, true);
+  insert into public.conditions (member_id, code, source, status, evidence, evidence_rx, sensitive) values (m, 'tb', 'written', 'confirmed', 'Dx: PTB', rx, true) on conflict do nothing;
+  perform scripd_private.seed_adherence(rx, '{}'::text[]);
   u := scripd_private.seed_mk_user('murugan@scripd.example');
   insert into public.profiles (user_id, role, display_name, household_id) values (u, 'beneficiary', 'Murugan', h);
   insert into public.demo_accounts (email, role, label, hint, sort) values ('murugan@scripd.example', 'beneficiary', 'Murugan''s family', 'Murugan (67), Valli (63)', 1);
@@ -42,9 +51,18 @@ begin
   insert into public.households (key, area_id, village, assigned_worker_id, cmchis_card, pmjay_eligible, bpl_income, farmer_registered)
   values ('kavitha_home', a, 'Uthukottai', (select id from public.workers where area_id = a order by key limit 1), true, null, null, null) returning id into h;
   insert into public.patients (name, sex, birth_year, phone, household_id, persona, dob, lmp_date, edd, obstetric, abha_last4, rch_last4, cmchis_last4)
-  values ('Kavitha', 'F', extract(year from ((t - interval '26 years')::date - 100)::date)::int, '+91 90000 70100', h, 'pregnant', ((t - interval '26 years')::date - 100)::date, (t - 168)::date, (t - 168 + 280)::date, 'G2P1', '1187', '6604', '2259');
+  values ('Kavitha', 'F', extract(year from ((t - interval '26 years')::date - 100)::date)::int, '+91 90000 70100', h, 'pregnant', ((t - interval '26 years')::date - 100)::date, (t - 168)::date, (t - 168 + 280)::date, 'G2P1', '1187', '6604', '2259') returning id into m;
+  insert into public.prescriptions (code, patient_id, doctor_name, issued_on, diagnosis, source, verified, received_at, raw_text, diagnosis_written, decoder_version, sensitive, created_at)
+  values (scripd_private.new_code(), m, 'Not written', (t - 26), 'Dx: G2P1 20 wks', 'typed', false, ((t - 26) + time '18:00') at time zone 'Asia/Kolkata', 'Dx: G2P1 20 wks
+Tab IFA 1-0-0 A/F x30d
+Tab Calcium 500 0-0-1 A/F x30d', 'Dx: G2P1 20 wks', '1', false, ((t - 26) + time '18:00') at time zone 'Asia/Kolkata') returning id into rx;
+  insert into public.prescription_items (rx_id, position, name, strength, form, dose, morning, afternoon, night, sos, food, start_on, days, purpose, raw_line, drug_key, confidence, needs_review, sensitive)
+  values (rx, 1, 'Iron + Folic acid', null, 'tablet', '1 tablet', 1, 0, 0, false, 'after', (t - 26), 30, 'To prevent anaemia (low blood)', 'Tab IFA 1-0-0 A/F x30d', 'ifa_adult', 1, false, false);
+  insert into public.prescription_items (rx_id, position, name, strength, form, dose, morning, afternoon, night, sos, food, start_on, days, purpose, raw_line, drug_key, confidence, needs_review, sensitive)
+  values (rx, 2, 'Calcium + Vitamin D3', '500 mg + 250 IU', 'tablet', '1 tablet', 0, 0, 1, false, 'after', (t - 26), 30, 'For strong bones', 'Tab Calcium 500 0-0-1 A/F x30d', 'calcium_d3', 1, false, false);
+  perform scripd_private.seed_adherence(rx, '{3:morning,12:night,19:morning}'::text[]);
   insert into public.patients (name, sex, birth_year, phone, household_id, persona, dob, lmp_date, edd, obstetric, abha_last4, rch_last4, cmchis_last4)
-  values ('Nila', 'F', extract(year from ((t - interval '16 months')::date - 5)::date)::int, '+91 90000 70101', h, 'child', ((t - interval '16 months')::date - 5)::date, null, null, null, null, '6605', null);
+  values ('Nila', 'F', extract(year from ((t - interval '16 months')::date - 5)::date)::int, '+91 90000 70101', h, 'child', ((t - interval '16 months')::date - 5)::date, null, null, null, null, '6605', null) returning id into m;
   u := scripd_private.seed_mk_user('kavitha@scripd.example');
   insert into public.profiles (user_id, role, display_name, household_id) values (u, 'beneficiary', 'Kavitha', h);
   insert into public.demo_accounts (email, role, label, hint, sort) values ('kavitha@scripd.example', 'beneficiary', 'Kavitha''s family', 'Kavitha (24 weeks pregnant), Nila (16 months)', 2);

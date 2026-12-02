@@ -74,7 +74,15 @@
           "age_years": 40,
           "persona": "other",
           "conditions_known": [],
-          "note": "Fictional test member for the sensitive-condition check (PRD §7)"
+          "note": "Fictional test member for the sensitive-condition check (PRD §7)",
+          "prescriptions": [
+            {
+              "days_ago": 20,
+              "source": "typed",
+              "text": "Dx: PTB\nTab 4FDC 1-0-0 empty stomach x56d",
+              "missed": []
+            }
+          ]
         }
       ],
       "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §2 personas and §7 acceptance (fictional demo people), from the research report of 2 Dec 2026",
@@ -105,7 +113,19 @@
           "obstetric": "G2P1",
           "abha_last4": "1187",
           "rch_last4": "6604",
-          "cmchis_last4": "2259"
+          "cmchis_last4": "2259",
+          "prescriptions": [
+            {
+              "days_ago": 26,
+              "source": "typed",
+              "text": "Dx: G2P1 20 wks\nTab IFA 1-0-0 A/F x30d\nTab Calcium 500 0-0-1 A/F x30d",
+              "missed": [
+                "3:morning",
+                "12:night",
+                "19:morning"
+              ]
+            }
+          ]
         },
         {
           "id": "nila",

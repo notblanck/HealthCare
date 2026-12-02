@@ -4,7 +4,7 @@
  *   npx tsx --env-file=.env.local scripts/read-rx.mts photo.jpg
  */
 import { readFileSync } from "node:fs";
-import { readPrescription } from "../src/lib/read-rx.ts";
+import { transcribePrescription as readPrescription } from "../src/lib/read-rx.ts";
 
 const file = process.argv[2];
 if (!file) throw new Error("usage: read-rx.mts <image>");

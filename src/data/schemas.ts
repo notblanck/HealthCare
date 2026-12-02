@@ -254,6 +254,9 @@ export const DemoMember = z.strictObject({
   rch_last4: last4.optional(),
   cmchis_last4: last4.optional(),
   note: z.string().optional(),
+  prescriptions: z
+    .array(z.strictObject({ days_ago: z.number().int().min(0).max(365), source: z.enum(["typed", "photo"]), text: z.string().min(1), missed: z.array(z.string()) }))
+    .optional(),
 });
 
 const triState = z.boolean().nullable();
@@ -299,7 +302,7 @@ export const DxFile = z.strictObject({
 });
 
 export const ConditionMapFile = z.strictObject({
-  conditions: z.record(id, z.strictObject({ sensitive: z.boolean(), name: z.string(), medicines_for: z.string(), worker_label: z.string() })),
+  conditions: z.record(id, z.strictObject({ sensitive: z.boolean(), name: z.string(), short: z.string(), medicines_for: z.string(), worker_label: z.string() })),
   entries: z.array(sourced({ drug: id, condition: id })),
 });
 

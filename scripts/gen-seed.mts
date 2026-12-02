@@ -8,10 +8,21 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DemoUsersFile } from "../src/data/schemas.ts";
+import { ConditionMapFile, DemoUsersFile, DrugsFile, DxFile, ShorthandFile } from "../src/data/schemas.ts";
+import { createDecoder, isSensitive } from "../src/lib/rx/decode.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "supabase", "seed-thiruvallur.sql");
+
+const DATA = join(ROOT, "data");
+const json = (f: string) => JSON.parse(readFileSync(join(DATA, f), "utf8"));
+const DICT = {
+  drugs: DrugsFile.parse(json("thiruvallur/drugs.json")),
+  shorthand: ShorthandFile.parse(json("rx-shorthand.json")),
+  dx: DxFile.parse(json("dx-abbreviations.json")),
+  conditionMap: ConditionMapFile.parse(json("condition-map.json")),
+};
+const decode = createDecoder(DICT);
 
 export function buildSeedSql(raw: unknown): string {
   const demo = DemoUsersFile.parse(raw);
@@ -29,9 +40,11 @@ export function buildSeedSql(raw: unknown): string {
   add(`language plpgsql set search_path = '' as $seed$`);
   add(`declare`);
   add(`  t date := scripd_private.today();`);
-  add(`  a uuid; w uuid; h uuid; m uuid; u uuid;`);
+  add(`  a uuid; w uuid; h uuid; m uuid; u uuid; rx uuid;`);
   add(`begin`);
   add(`  perform set_config('scripd.seeding', 'on', true);`);
+  add(`  delete from public.actions;`);
+  add(`  delete from public.conditions;`);
   add(`  delete from public.consents;`);
   add(`  delete from public.audit_log;`);
   add(`  delete from public.profiles where role in ('beneficiary','worker');`);
@@ -43,6 +56,24 @@ export function buildSeedSql(raw: unknown): string {
   add(`  delete from public.workers;`);
   add(`  delete from public.areas;`);
   add(``);
+
+  const n = (v: number | null | undefined) => (v == null ? "null" : String(v));
+  function addPrescription(p: { days_ago: number; source: string; text: string; missed: string[] }) {
+    const d = decode(p.text);
+    const sensitive = d.medicines.some((x) => isSensitive(x, DICT)) || d.conditions.some((c) => c.sensitive);
+    const day = `(t - ${p.days_ago})`;
+    add(`  insert into public.prescriptions (code, patient_id, doctor_name, issued_on, diagnosis, source, verified, received_at, raw_text, diagnosis_written, decoder_version, sensitive, created_at)`);
+    add(`  values (scripd_private.new_code(), m, 'Not written', ${day}, ${q(d.diagnosis?.raw ?? null)}, ${q(p.source)}, false, (${day} + time '18:00') at time zone 'Asia/Kolkata', ${q(p.text)}, ${q(d.diagnosis?.raw ?? null)}, '1', ${sensitive}, (${day} + time '18:00') at time zone 'Asia/Kolkata') returning id into rx;`);
+    d.medicines.forEach((x, k) => {
+      const ok = x.status === "matched" && x.drug;
+      add(`  insert into public.prescription_items (rx_id, position, name, strength, form, dose, morning, afternoon, night, sos, food, start_on, days, purpose, raw_line, drug_key, confidence, needs_review, sensitive)`);
+      add(`  values (rx, ${k + 1}, ${q(ok ? x.drug!.generic : x.raw.slice(0, 80))}, ${q(ok ? x.strength : null)}, ${q(x.form ?? "tablet")}, ${q(x.dose)}, ${ok ? n(x.pattern?.morning ?? 0) : 0}, ${ok ? n(x.pattern?.noon ?? 0) : 0}, ${ok ? n(x.pattern?.night ?? 0) : 0}, ${ok ? x.sos : false}, ${q(x.food)}, ${day}, ${ok ? n(x.days) : "null"}, ${q(ok ? x.drug!.use : null)}, ${q(x.raw)}, ${q(ok ? x.drug!.id : null)}, ${x.confidence}, ${!ok}, ${isSensitive(x, DICT)});`);
+    });
+    for (const c of d.conditions) {
+      add(`  insert into public.conditions (member_id, code, source, status, evidence, evidence_rx, sensitive) values (m, ${q(c.code)}, ${q(c.source)}, ${q(c.source === "written" ? "confirmed" : "suggested")}, ${q(c.evidence)}, rx, ${c.sensitive}) on conflict do nothing;`);
+    }
+    add(`  perform scripd_private.seed_adherence(rx, ${q(`{${p.missed.join(",")}}`)}::text[]);`);
+  }
 
   for (const area of demo.areas) {
     add(`  insert into public.areas (key, sub_centre_key, phc_key, block) values (${q(area.id)}, ${q(area.sub_centre)}, ${q(area.phc)}, ${q(area.block)}) returning id into a;`);
@@ -63,7 +94,8 @@ export function buildSeedSql(raw: unknown): string {
         const lmp = mb.pregnancy_weeks != null ? `t - ${mb.pregnancy_weeks * 7}` : "null";
         const edd = mb.pregnancy_weeks != null ? `t - ${mb.pregnancy_weeks * 7} + 280` : "null";
         add(`  insert into public.patients (name, sex, birth_year, phone, household_id, persona, dob, lmp_date, edd, obstetric, abha_last4, rch_last4, cmchis_last4)`);
-        add(`  values (${q(mb.name)}, ${q(mb.sex)}, extract(year from (${dob})::date)::int, ${q(`+91 90000 7${String(demo.households.indexOf(hh)).padStart(2, "0")}${String(i).padStart(2, "0")}`)}, h, ${q(mb.persona)}, (${dob})::date, ${lmp === "null" ? "null" : `(${lmp})::date`}, ${edd === "null" ? "null" : `(${edd})::date`}, ${q(mb.obstetric)}, ${q(mb.abha_last4)}, ${q(mb.rch_last4)}, ${q(mb.cmchis_last4)});`);
+        add(`  values (${q(mb.name)}, ${q(mb.sex)}, extract(year from (${dob})::date)::int, ${q(`+91 90000 7${String(demo.households.indexOf(hh)).padStart(2, "0")}${String(i).padStart(2, "0")}`)}, h, ${q(mb.persona)}, (${dob})::date, ${lmp === "null" ? "null" : `(${lmp})::date`}, ${edd === "null" ? "null" : `(${edd})::date`}, ${q(mb.obstetric)}, ${q(mb.abha_last4)}, ${q(mb.rch_last4)}, ${q(mb.cmchis_last4)}) returning id into m;`);
+        for (const rxs of mb.prescriptions ?? []) addPrescription(rxs);
       });
       const first = hh.members[0];
       add(`  u := scripd_private.seed_mk_user(${q(hh.login)});`);

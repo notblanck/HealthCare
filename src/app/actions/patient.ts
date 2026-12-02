@@ -5,7 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
 import { Extracted, type ExtractedRx } from "@/lib/extract";
 import { RX_CODE_RE } from "@/lib/rx";
-import { readPrescription, visionConfigured } from "@/lib/read-rx";
+import { transcribePrescription, visionConfigured } from "@/lib/read-rx";
+import { decodePrescription } from "@/lib/rx/server";
+import { decodedToReviewForm } from "@/lib/rx/legacy";
 
 type Result<T = null> = { ok: true; data: T } | { ok: false; error: string; hint?: string };
 
@@ -69,9 +71,9 @@ export async function setHome(input: { lat: number; lng: number; address: string
 const MAX_IMAGE = 1_400_000; // base64 chars, ~1 MB jpeg after phone-side compression
 
 /**
- * Reads a photo of a paper prescription with a vision model through Vercel AI
- * Gateway. Nothing is saved here: the patient reviews and corrects the result
- * first, and it is stored as "read by AI, not verified".
+ * Reads a photo of a paper prescription: the vision model transcribes the
+ * text, the decoder maps it to the drug list. Nothing is saved here: the
+ * patient reviews it first, and it is stored as "read from a photo, not verified".
  */
 export async function readPrescriptionPhoto(dataUrl: string): Promise<Result<ExtractedRx>> {
   await requireRole("patient");
@@ -81,9 +83,11 @@ export async function readPrescriptionPhoto(dataUrl: string): Promise<Result<Ext
     return { ok: false, error: "Reading photos is not set up on this server (no Gemini key or AI Gateway).", hint: "no_ai" };
   }
   try {
-    const { model, ...output } = await readPrescription(m[1], m[2]);
-    console.info("readPrescriptionPhoto: read by", model);
-    if (!output.readable || output.items.length === 0) {
+    // the AI only transcribes; the meaning comes from the reviewed dictionaries (guardrail 6)
+    const t = await transcribePrescription(m[1], m[2]);
+    console.info("readPrescriptionPhoto: transcribed by", t.model);
+    const output = decodedToReviewForm(decodePrescription(t.lines.join("\n")));
+    if (!t.readable || output.items.length === 0) {
       return { ok: false, error: "Couldn’t find medicines in that photo. Try again in good light, with the whole slip in view." };
     }
     return { ok: true, data: output };

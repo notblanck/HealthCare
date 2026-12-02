@@ -96,17 +96,15 @@ describe("prescription codes", () => {
   });
 });
 
-describe("AI reading limits", () => {
-  it("clamps what the model returns before the patient sees it", async () => {
-    const { normaliseReading } = await import("@/lib/extract");
-    const line = { name: " Paracetamol ", strength: "650 mg", form: "tablet" as const, dose: "1 tablet", morning: 9, afternoon: -1, night: 0.4, sos: false, food: "after" as const, days: 999.6, instructions: null, uncertain: false };
-    const r = normaliseReading({
-      readable: true, doctor_name: null, doctor_meta: null, clinic_name: null, issued_on: "28/11/2026", diagnosis: null, advice: null, tests: [], follow_up_on: "2026-12-12", follow_up_note: null,
-      items: [line, { ...line, name: "  ", morning: 0, night: 0 }, ...Array.from({ length: 20 }, () => line)],
-    });
-    expect(r.items).toHaveLength(15);
-    expect(r.items[0]).toMatchObject({ name: "Paracetamol", morning: 4, afternoon: 0, night: 0.5, days: 365 });
-    expect(r.issued_on).toBeNull();
-    expect(r.follow_up_on).toBe("2026-12-12");
+describe("paper prescription → original patient app review form", () => {
+  it("pre-fills matched lines from the drug list and passes unreadable lines through as written", async () => {
+    const { createDecoder } = await import("@/lib/rx/decode");
+    const { decodedToReviewForm } = await import("@/lib/rx/legacy");
+    const data = await import("@/data");
+    const decode = createDecoder({ drugs: data.drugs, shorthand: data.shorthand, dx: data.dxAbbreviations, conditionMap: data.conditionMap });
+    const form = decodedToReviewForm(decode("Dx: HTN\nTab Amlodipine 5 1-0-0 x30d\nTab Gl[?]ide 1-0-0"));
+    expect(form.diagnosis).toBe("HTN");
+    expect(form.items[0]).toMatchObject({ name: "Amlodipine", strength: "5 mg", morning: 1, days: 30, uncertain: false });
+    expect(form.items[1]).toMatchObject({ name: "Tab Gl[?]ide 1-0-0", uncertain: true });
   });
 });
