@@ -1,12 +1,11 @@
 "use server";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
-import { generateText, Output } from "ai";
 import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
 import { Extracted, type ExtractedRx } from "@/lib/extract";
 import { RX_CODE_RE } from "@/lib/rx";
-import { istToday } from "@/lib/schedule";
+import { readPrescription, visionConfigured } from "@/lib/read-rx";
 
 type Result<T = null> = { ok: true; data: T } | { ok: false; error: string; hint?: string };
 
@@ -78,37 +77,12 @@ export async function readPrescriptionPhoto(dataUrl: string): Promise<Result<Ext
   await requireRole("patient");
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
   if (!m || m[2].length > MAX_IMAGE) return { ok: false, error: "Use a JPEG or PNG photo under 1 MB" };
-  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN && !process.env.VERCEL) {
-    return { ok: false, error: "Reading photos needs AI Gateway, which is not configured on this server.", hint: "no_ai" };
+  if (!visionConfigured()) {
+    return { ok: false, error: "Reading photos is not set up on this server (no Gemini key or AI Gateway).", hint: "no_ai" };
   }
   try {
-    const { output } = await generateText({
-      model: process.env.SCRIPD_VISION_MODEL ?? "anthropic/claude-sonnet-5.5",
-      output: Output.object({ schema: Extracted }),
-      temperature: 0,
-      maxRetries: 1,
-      abortSignal: AbortSignal.timeout(60_000),
-      system: [
-        "You read Indian doctors' prescriptions (printed or handwritten) and transcribe them exactly.",
-        "Rules:",
-        "- Transcribe only what is written. Never invent a medicine, dose or duration. If unsure, set uncertain=true and give your best reading.",
-        "- Dose patterns like 1-0-1, 1-1-1, 0-0-1, ½-0-½ are morning-afternoon-night. 'OD' = once daily morning, 'BD' = 1-0-1, 'TDS' = 1-1-1, 'HS' = at night, 'SOS'/'PRN' = only when needed.",
-        "- 'AC' or 'before food' = before; 'PC' or 'after food' = after.",
-        "- Durations: 'x 5 days' = 5, '1 wk' = 7, '1 month' = 30. Continue / long-term = null.",
-        "- Brand names: keep the generic name if printed; otherwise write the brand as written.",
-        `- Today is ${istToday()} (India). Use it only to resolve 'review after N days' when the prescription date is missing.`,
-        "- If the image is not a prescription, set readable=false and items=[].",
-      ].join("\n"),
-      messages: [
-        {
-          role: "user",
-          content: [
-            { type: "text", text: "Read this prescription." },
-            { type: "file", mediaType: m[1], data: m[2] },
-          ],
-        },
-      ],
-    });
+    const { model, ...output } = await readPrescription(m[1], m[2]);
+    console.info("readPrescriptionPhoto: read by", model);
     if (!output.readable || output.items.length === 0) {
       return { ok: false, error: "Couldn’t find medicines in that photo. Try again in good light, with the whole slip in view." };
     }

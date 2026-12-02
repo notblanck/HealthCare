@@ -51,7 +51,8 @@ describe("schedule", () => {
       { item_id: "Metformin", dose_on: "2026-12-02", slot: "morning" as const, status: "taken" as const },
     ];
     const doses = dosesForDay([metformin], "2026-12-02");
-    expect(nextDose(doses, logIndex(logs), "2026-12-02", "10:00")?.slot).toBe("night");
+    expect(nextDose(doses, logIndex(logs), "2026-12-02")?.slot).toBe("night");
+    expect(nextDose(doses, logIndex([]), "2026-12-02")?.slot).toBe("morning");
     expect(adherence([metformin], logs, "2026-12-01", "2026-12-02")).toEqual({ due: 4, taken: 3, pct: 75 });
     expect(streak([metformin], logs, "2026-12-02")).toBe(1);
   });
@@ -92,5 +93,20 @@ describe("prescription codes", () => {
     expect(normaliseRxCode("ARUN4FV0")).toBeNull();
     expect(rxCodeFromScan("https://scripd.vercel.app/rx/ARUN4FVR")).toBe("ARUN4FVR");
     expect(formatRxCode("ARUN4FVR")).toBe("ARUN 4FVR");
+  });
+});
+
+describe("AI reading limits", () => {
+  it("clamps what the model returns before the patient sees it", async () => {
+    const { normaliseReading } = await import("@/lib/extract");
+    const line = { name: " Paracetamol ", strength: "650 mg", form: "tablet" as const, dose: "1 tablet", morning: 9, afternoon: -1, night: 0.4, sos: false, food: "after" as const, days: 999.6, instructions: null, uncertain: false };
+    const r = normaliseReading({
+      readable: true, doctor_name: null, doctor_meta: null, clinic_name: null, issued_on: "28/11/2026", diagnosis: null, advice: null, tests: [], follow_up_on: "2026-12-12", follow_up_note: null,
+      items: [line, { ...line, name: "  ", morning: 0, night: 0 }, ...Array.from({ length: 20 }, () => line)],
+    });
+    expect(r.items).toHaveLength(15);
+    expect(r.items[0]).toMatchObject({ name: "Paracetamol", morning: 4, afternoon: 0, night: 0.5, days: 365 });
+    expect(r.issued_on).toBeNull();
+    expect(r.follow_up_on).toBe("2026-12-12");
   });
 });

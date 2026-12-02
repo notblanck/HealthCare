@@ -159,14 +159,12 @@ export function bySlot(doses: Dose[]) {
 }
 
 /**
- * The dose to show as "next": the earliest one not yet logged whose time has
- * not passed by more than 2 hours. Falls back to the earliest unlogged dose.
+ * The dose to show as "next": the earliest one today that is not yet marked
+ * taken or skipped. A late morning dose stays at the top until the patient
+ * marks it, so a missed dose is never silently passed over.
  */
-export function nextDose(doses: Dose[], logs: Map<string, string>, day: string, now: string): Dose | null {
-  const open = doses.filter((d) => !logs.has(logKey(d.item.id, day, d.slot)));
-  if (open.length === 0) return null;
-  const nowMin = toMin(now);
-  return open.find((d) => toMin(d.time) >= nowMin - 120) ?? open[0];
+export function nextDose(doses: Dose[], logs: Map<string, string>, day: string): Dose | null {
+  return doses.find((d) => !logs.has(logKey(d.item.id, day, d.slot))) ?? null;
 }
 
 const toMin = (hm: string) => {

@@ -8,6 +8,9 @@ Scripd is the healthcare sibling of Sortd (UPI for waste collection). UPI turned
 
 Paper prescriptions from any doctor work too: photograph the slip, AI reads it, the patient checks every line, and it is saved as "read by AI, not verified".
 
+- Live demo: **https://scripd-lake.vercel.app** (demo PIN `123456`)
+- Code: https://github.com/notblanck/HealthCare
+
 > **Prototype — demo data only. Not medical advice.** Every patient, doctor, clinic, pharmacy and phone number is fictional. See `/about` for what is real and what is mocked.
 
 ## Who uses it
@@ -66,14 +69,19 @@ It regenerates everything relative to today (India time), including dose history
 
 ### Reading paper prescriptions (AI)
 
-`readPrescriptionPhoto` (`src/app/actions/patient.ts`) sends the compressed photo to `anthropic/claude-sonnet-5.5` through **Vercel AI Gateway** with a Zod schema (`src/lib/extract.ts`). On Vercel it authenticates with OIDC automatically; locally run `vercel env pull` (gives `VERCEL_OIDC_TOKEN`) or set `AI_GATEWAY_API_KEY`. Override the model with `SCRIPD_VISION_MODEL`. Nothing is saved until the patient reviews it.
+`src/lib/read-rx.ts` sends the compressed photo to a vision model and asks for a plain JSON schema (`src/lib/extract.ts`); `normaliseReading()` then applies the limits (0-4 per dose, 1-365 days, at most 15 medicines). Nothing is saved until the patient reviews it.
+
+- With `GOOGLE_GENERATIVE_AI_API_KEY` set it calls **Gemini** directly, trying `gemini-3-flash-preview`, `gemini-3.5-flash`, then `gemini-3.1-flash-lite` (25 s each; free-tier capacity varies by model). Pin one with `SCRIPD_GEMINI_MODEL`.
+- Without it, it uses **Vercel AI Gateway** (`anthropic/claude-sonnet-5.5`, override with `SCRIPD_VISION_MODEL`): OIDC on Vercel, or `AI_GATEWAY_API_KEY`. The gateway's free credit needs a card on the Vercel team.
+
+Try it outside the app: `npx tsx --env-file=.env.local scripts/read-rx.mts photo.jpg`
 
 ### Environment variables
 
 | Variable | Notes |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Safe in the browser: every table has RLS and all writes are role-checked SQL functions |
-| `VERCEL_OIDC_TOKEN` or `AI_GATEWAY_API_KEY` | Only for reading photos of paper prescriptions |
+| `GOOGLE_GENERATIVE_AI_API_KEY` (or AI Gateway: `VERCEL_OIDC_TOKEN` / `AI_GATEWAY_API_KEY`) | Only for reading photos of paper prescriptions. Server-only; never prefix with `NEXT_PUBLIC_` |
 
 **No service-role key is used anywhere.** The app always runs as the signed-in user.
 

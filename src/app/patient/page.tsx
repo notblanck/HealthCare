@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BellRing, FileText, Flame, Inbox, ScanLine, Truck } from "lucide-react";
 import { requireRole } from "@/lib/auth";
 import { loadPatient, ORDER_STATUS } from "@/lib/patient-data";
-import { adherence, addDays, courseEnd, dosesForDay, istNow, logKey, nextDose, logIndex, streak, type Item } from "@/lib/schedule";
+import { adherence, addDays, courseEnd, dosesForDay, isLate, istNow, logKey, nextDose, logIndex, streak, type Item } from "@/lib/schedule";
 import { clock, dateShort, firstName, greeting, plural, weekday } from "@/lib/format";
 import { formatRxCode } from "@/lib/rx";
 import { DoseTimeline } from "@/components/patient/DoseTimeline";
@@ -22,7 +22,7 @@ export default async function PatientHome() {
   const doses = dosesForDay(items, today);
   const idx = logIndex(logs);
   const initial = Object.fromEntries(doses.flatMap((d) => (idx.has(logKey(d.item.id, today, d.slot)) ? [[logKey(d.item.id, today, d.slot), idx.get(logKey(d.item.id, today, d.slot))!]] : [])));
-  const next = nextDose(doses, idx, today, now);
+  const next = nextDose(doses, idx, today);
   const week = adherence(items, logs, addDays(today, -7), addDays(today, -1));
   const run = streak(items, logs, today);
   const sosItems = items.filter((i) => i.sos && (i.end_on === null || i.end_on >= today));
@@ -72,10 +72,12 @@ export default async function PatientHome() {
       ))}
 
       {next && (
-        <section className="panel rise rise-2 flex items-center gap-4 p-4" aria-label="Next dose">
+        <section className={`panel rise rise-2 flex items-center gap-4 p-4 ${isLate(next, now) ? "shadow-[0_0_0_1.5px_var(--color-warn),var(--shadow-sm)]" : ""}`} aria-label="Next dose">
           <SlotIcon slot={next.slot} className="size-12" />
           <div className="min-w-0 flex-1">
-            <p className="text-[0.8125rem] font-medium text-muted">Next dose · {clock(next.time)}</p>
+            <p className={`text-[0.8125rem] font-medium ${isLate(next, now) ? "text-warn" : "text-muted"}`}>
+              {isLate(next, now) ? `Due since ${clock(next.time)}` : `Next dose · ${clock(next.time)}`}
+            </p>
             <p className="truncate text-[1.125rem] font-semibold tracking-[-0.01em]">
               {next.item.name} {next.item.strength}
             </p>

@@ -9,7 +9,7 @@ const ROWS: [string, string, string][] = [
   ["Tamper-proof prescriptions", "Real: issued prescriptions, their lines and dispensing records cannot be edited or deleted (database triggers)", "Digital signature by the doctor (e.g. eSign / DSC)"],
   ["Slip QR", "Real: the QR is the prescription's URL; any phone camera opens it, and the app's scanner reads it", "—"],
   ["DIGIPIN", "Real: India Post's official algorithm, in TypeScript and in Postgres, tested against India Post's examples", "Address verification with the India Post DIGIPIN API"],
-  ["Reading paper prescriptions", "Real: a vision model (Claude, via Vercel AI Gateway) reads the photo; the patient checks every line; saved as \"not verified\"", "Pharmacist verification of the original slip"],
+  ["Reading paper prescriptions", "Real: a vision model (Google Gemini Flash, or Claude via Vercel AI Gateway) reads the photo; the patient checks every line; saved as \"not verified\"", "Pharmacist verification of the original slip"],
   ["Calendar reminders", "Real: a standard .ics file with a daily alarm for each dose and the follow-up", "Push / SMS / WhatsApp reminders"],
   ["Allergy check", "Real but basic: name and common cross-reactive groups (penicillins, NSAIDs, sulfa, cephalosporins)", "A licensed drug-interaction and allergy database"],
   ["Sign-in", "Demo accounts with a shared PIN", "Phone OTP or ABHA for patients; NMC / state council registry for doctors; drug-licence check for pharmacies"],
