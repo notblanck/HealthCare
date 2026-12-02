@@ -43,6 +43,8 @@ export function buildSeedSql(raw: unknown): string {
   add(`  a uuid; w uuid; h uuid; m uuid; u uuid; rx uuid;`);
   add(`begin`);
   add(`  perform set_config('scripd.seeding', 'on', true);`);
+  add(`  delete from public.schedule_completions;`);
+  add(`  delete from public.scheme_stages;`);
   add(`  delete from public.actions;`);
   add(`  delete from public.conditions;`);
   add(`  delete from public.consents;`);
@@ -58,6 +60,12 @@ export function buildSeedSql(raw: unknown): string {
   add(``);
 
   const n = (v: number | null | undefined) => (v == null ? "null" : String(v));
+  /** A date relative to the member just inserted (variable m). */
+  function dateAt(at: { anchor: "dob" | "lmp" | "edd"; days?: number; weeks?: number; months?: number }) {
+    const col = at.anchor === "lmp" ? "lmp_date" : at.anchor;
+    const parts = [at.months ? ` + interval '${at.months} months'` : "", at.weeks ? ` + interval '${at.weeks} weeks'` : "", at.days ? ` + interval '${at.days} days'` : ""].join("");
+    return `((select ${col} from public.patients where id = m)${parts})::date`;
+  }
   function addPrescription(p: { days_ago: number; source: string; text: string; missed: string[] }) {
     const d = decode(p.text);
     const sensitive = d.medicines.some((x) => isSensitive(x, DICT)) || d.conditions.some((c) => c.sensitive);
@@ -96,6 +104,12 @@ export function buildSeedSql(raw: unknown): string {
         add(`  insert into public.patients (name, sex, birth_year, phone, household_id, persona, dob, lmp_date, edd, obstetric, abha_last4, rch_last4, cmchis_last4)`);
         add(`  values (${q(mb.name)}, ${q(mb.sex)}, extract(year from (${dob})::date)::int, ${q(`+91 90000 7${String(demo.households.indexOf(hh)).padStart(2, "0")}${String(i).padStart(2, "0")}`)}, h, ${q(mb.persona)}, (${dob})::date, ${lmp === "null" ? "null" : `(${lmp})::date`}, ${edd === "null" ? "null" : `(${edd})::date`}, ${q(mb.obstetric)}, ${q(mb.abha_last4)}, ${q(mb.rch_last4)}, ${q(mb.cmchis_last4)}) returning id into m;`);
         for (const rxs of mb.prescriptions ?? []) addPrescription(rxs);
+        for (const c of mb.completions ?? []) {
+          add(`  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, ${q(c.rule)}, ${c.occurrence}, ${dateAt(c.at)}, 'demo');`);
+        }
+        for (const st of mb.scheme_stages ?? []) {
+          add(`  insert into public.scheme_stages (member_id, scheme_id, stage, status, status_on, expected_on, source) values (m, ${q(st.scheme)}, ${st.stage}, ${q(st.state)}, ${st.state === "received" ? dateAt(st.at) : "null"}, ${st.state === "pending" ? dateAt(st.at) : "null"}, 'demo');`);
+        }
       });
       const first = hh.members[0];
       add(`  u := scripd_private.seed_mk_user(${q(hh.login)});`);

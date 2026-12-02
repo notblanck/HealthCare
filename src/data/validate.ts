@@ -109,7 +109,14 @@ export function validateAll(read: (file: DataFileName) => unknown): Report {
   for (const w of demo.workers) if (!areaIds.has(w.area)) errors.push(`demo-users.json: worker ${w.id}: unknown area ${w.area}`);
   for (const h of demo.households) {
     if (!areaIds.has(h.area)) errors.push(`demo-users.json: household ${h.id}: unknown area ${h.area}`);
-    for (const m of h.members) for (const c of m.conditions_known ?? []) if (!conditions.has(c)) errors.push(`demo-users.json: ${m.id}: unknown condition ${c}`);
+    for (const m of h.members) {
+      for (const c of m.conditions_known ?? []) if (!conditions.has(c)) errors.push(`demo-users.json: ${m.id}: unknown condition ${c}`);
+      for (const c of m.completions ?? []) if (!ruleIds.has(c.rule)) errors.push(`demo-users.json: ${m.id}: unknown schedule rule ${c.rule}`);
+      for (const st of m.scheme_stages ?? []) {
+        const sc = P["thiruvallur/schemes.json"].schemes.find((x) => x.id === st.scheme);
+        if (!sc || sc.benefit.type !== "staged" || !sc.benefit.stages.some((x) => x.n === st.stage)) errors.push(`demo-users.json: ${m.id}: unknown stage ${st.scheme} ${st.stage}`);
+      }
+    }
   }
   for (const d of dupes([...demo.workers.map((w) => w.login), ...demo.households.map((h) => h.login)])) errors.push(`demo-users.json: duplicate login ${d}`);
 

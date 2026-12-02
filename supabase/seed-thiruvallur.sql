@@ -9,6 +9,8 @@ declare
   a uuid; w uuid; h uuid; m uuid; u uuid; rx uuid;
 begin
   perform set_config('scripd.seeding', 'on', true);
+  delete from public.schedule_completions;
+  delete from public.scheme_stages;
   delete from public.actions;
   delete from public.conditions;
   delete from public.consents;
@@ -61,8 +63,27 @@ Tab Calcium 500 0-0-1 A/F x30d', 'Dx: G2P1 20 wks', '1', false, ((t - 26) + time
   insert into public.prescription_items (rx_id, position, name, strength, form, dose, morning, afternoon, night, sos, food, start_on, days, purpose, raw_line, drug_key, confidence, needs_review, sensitive)
   values (rx, 2, 'Calcium + Vitamin D3', '500 mg + 250 IU', 'tablet', '1 tablet', 0, 0, 1, false, 'after', (t - 26), 30, 'For strong bones', 'Tab Calcium 500 0-0-1 A/F x30d', 'calcium_d3', 1, false, false);
   perform scripd_private.seed_adherence(rx, '{3:morning,12:night,19:morning}'::text[]);
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'preg_register', 1, ((select lmp_date from public.patients where id = m) + interval '9 weeks')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'anc1', 1, ((select lmp_date from public.patients where id = m) + interval '9 weeks')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'td1', 1, ((select lmp_date from public.patients where id = m) + interval '9 weeks')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'td2', 1, ((select lmp_date from public.patients where id = m) + interval '13 weeks')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'anc2', 1, ((select lmp_date from public.patients where id = m) + interval '20 weeks')::date, 'demo');
+  insert into public.scheme_stages (member_id, scheme_id, stage, status, status_on, expected_on, source) values (m, 'mrmbs', 1, 'received', ((select lmp_date from public.patients where id = m) + interval '3 months' + interval '10 days')::date, null, 'demo');
+  insert into public.scheme_stages (member_id, scheme_id, stage, status, status_on, expected_on, source) values (m, 'mrmbs', 2, 'received', ((select lmp_date from public.patients where id = m) + interval '4 months' + interval '12 days')::date, null, 'demo');
+  insert into public.scheme_stages (member_id, scheme_id, stage, status, status_on, expected_on, source) values (m, 'mrmbs', 3, 'pending', null, ((select lmp_date from public.patients where id = m) + interval '6 months')::date, 'demo');
+  insert into public.scheme_stages (member_id, scheme_id, stage, status, status_on, expected_on, source) values (m, 'mrmbs', 4, 'pending', null, ((select edd from public.patients where id = m) + interval '4 months')::date, 'demo');
+  insert into public.scheme_stages (member_id, scheme_id, stage, status, status_on, expected_on, source) values (m, 'mrmbs', 5, 'pending', null, ((select edd from public.patients where id = m) + interval '9 months')::date, 'demo');
   insert into public.patients (name, sex, birth_year, phone, household_id, persona, dob, lmp_date, edd, obstetric, abha_last4, rch_last4, cmchis_last4)
   values ('Nila', 'F', extract(year from ((t - interval '16 months')::date - 5)::date)::int, '+91 90000 70101', h, 'child', ((t - interval '16 months')::date - 5)::date, null, null, null, null, '6605', null) returning id into m;
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'uip_birth', 1, ((select dob from public.patients where id = m))::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'uip_6w', 1, ((select dob from public.patients where id = m) + interval '6 weeks' + interval '2 days')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'uip_10w', 1, ((select dob from public.patients where id = m) + interval '10 weeks' + interval '3 days')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'uip_14w', 1, ((select dob from public.patients where id = m) + interval '14 weeks' + interval '1 days')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'uip_9m', 1, ((select dob from public.patients where id = m) + interval '9 months' + interval '4 days')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'vitamin_a', 1, ((select dob from public.patients where id = m) + interval '9 months' + interval '4 days')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'vitamin_a', 2, ((select dob from public.patients where id = m) + interval '15 months' + interval '3 days')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'deworming', 1, ((select dob from public.patients where id = m) + interval '12 months' + interval '5 days')::date, 'demo');
+  insert into public.schedule_completions (member_id, rule_id, occurrence, done_on, source) values (m, 'growth_monthly', 15, ((select dob from public.patients where id = m) + interval '15 months' + interval '3 days')::date, 'demo');
   u := scripd_private.seed_mk_user('kavitha@scripd.example');
   insert into public.profiles (user_id, role, display_name, household_id) values (u, 'beneficiary', 'Kavitha', h);
   insert into public.demo_accounts (email, role, label, hint, sort) values ('kavitha@scripd.example', 'beneficiary', 'Kavitha''s family', 'Kavitha (24 weeks pregnant), Nila (16 months)', 2);

@@ -125,6 +125,97 @@
                 "19:morning"
               ]
             }
+          ],
+          "completions": [
+            {
+              "rule": "preg_register",
+              "occurrence": 1,
+              "at": {
+                "anchor": "lmp",
+                "weeks": 9
+              }
+            },
+            {
+              "rule": "anc1",
+              "occurrence": 1,
+              "at": {
+                "anchor": "lmp",
+                "weeks": 9
+              }
+            },
+            {
+              "rule": "td1",
+              "occurrence": 1,
+              "at": {
+                "anchor": "lmp",
+                "weeks": 9
+              }
+            },
+            {
+              "rule": "td2",
+              "occurrence": 1,
+              "at": {
+                "anchor": "lmp",
+                "weeks": 13
+              }
+            },
+            {
+              "rule": "anc2",
+              "occurrence": 1,
+              "at": {
+                "anchor": "lmp",
+                "weeks": 20
+              }
+            }
+          ],
+          "scheme_stages": [
+            {
+              "scheme": "mrmbs",
+              "stage": 1,
+              "state": "received",
+              "at": {
+                "anchor": "lmp",
+                "months": 3,
+                "days": 10
+              }
+            },
+            {
+              "scheme": "mrmbs",
+              "stage": 2,
+              "state": "received",
+              "at": {
+                "anchor": "lmp",
+                "months": 4,
+                "days": 12
+              }
+            },
+            {
+              "scheme": "mrmbs",
+              "stage": 3,
+              "state": "pending",
+              "at": {
+                "anchor": "lmp",
+                "months": 6
+              }
+            },
+            {
+              "scheme": "mrmbs",
+              "stage": 4,
+              "state": "pending",
+              "at": {
+                "anchor": "edd",
+                "months": 4
+              }
+            },
+            {
+              "scheme": "mrmbs",
+              "stage": 5,
+              "state": "pending",
+              "at": {
+                "anchor": "edd",
+                "months": 9
+              }
+            }
           ]
         },
         {
@@ -133,7 +224,89 @@
           "sex": "F",
           "age_months": 16,
           "persona": "child",
-          "rch_last4": "6605"
+          "rch_last4": "6605",
+          "completions": [
+            {
+              "rule": "uip_birth",
+              "occurrence": 1,
+              "at": {
+                "anchor": "dob",
+                "days": 0
+              }
+            },
+            {
+              "rule": "uip_6w",
+              "occurrence": 1,
+              "at": {
+                "anchor": "dob",
+                "weeks": 6,
+                "days": 2
+              }
+            },
+            {
+              "rule": "uip_10w",
+              "occurrence": 1,
+              "at": {
+                "anchor": "dob",
+                "weeks": 10,
+                "days": 3
+              }
+            },
+            {
+              "rule": "uip_14w",
+              "occurrence": 1,
+              "at": {
+                "anchor": "dob",
+                "weeks": 14,
+                "days": 1
+              }
+            },
+            {
+              "rule": "uip_9m",
+              "occurrence": 1,
+              "at": {
+                "anchor": "dob",
+                "months": 9,
+                "days": 4
+              }
+            },
+            {
+              "rule": "vitamin_a",
+              "occurrence": 1,
+              "at": {
+                "anchor": "dob",
+                "months": 9,
+                "days": 4
+              }
+            },
+            {
+              "rule": "vitamin_a",
+              "occurrence": 2,
+              "at": {
+                "anchor": "dob",
+                "months": 15,
+                "days": 3
+              }
+            },
+            {
+              "rule": "deworming",
+              "occurrence": 1,
+              "at": {
+                "anchor": "dob",
+                "months": 12,
+                "days": 5
+              }
+            },
+            {
+              "rule": "growth_monthly",
+              "occurrence": 15,
+              "at": {
+                "anchor": "dob",
+                "months": 15,
+                "days": 3
+              }
+            }
+          ]
         }
       ],
       "source": "Scripd Thiruvallur PRD (docs/PRD-thiruvallur.md) §2 personas and §7 acceptance (fictional demo people), from the research report of 2 Dec 2026",

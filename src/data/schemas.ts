@@ -240,6 +240,14 @@ export const DrugsFile = z.strictObject({ district: z.string(), note: z.string()
 // ---------------------------------------------------------------- demo users
 const last4 = z.string().regex(/^\d{4}$/, "IDs are stored as the last 4 digits only (guardrail 14)");
 
+/** A demo date relative to the member's own date of birth, LMP or expected delivery date. */
+const DemoAt = z.strictObject({
+  anchor: z.enum(["dob", "lmp", "edd"]),
+  days: z.number().int().optional(),
+  weeks: z.number().int().optional(),
+  months: z.number().int().optional(),
+});
+
 export const DemoMember = z.strictObject({
   id,
   name: z.string(),
@@ -257,6 +265,8 @@ export const DemoMember = z.strictObject({
   prescriptions: z
     .array(z.strictObject({ days_ago: z.number().int().min(0).max(365), source: z.enum(["typed", "photo"]), text: z.string().min(1), missed: z.array(z.string()) }))
     .optional(),
+  completions: z.array(z.strictObject({ rule: id, occurrence: z.number().int().min(1), at: DemoAt })).optional(),
+  scheme_stages: z.array(z.strictObject({ scheme: id, stage: z.number().int().min(1), state: z.enum(["received", "pending"]), at: DemoAt })).optional(),
 });
 
 const triState = z.boolean().nullable();
