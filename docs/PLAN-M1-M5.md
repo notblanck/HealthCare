@@ -17,6 +17,9 @@ Each milestone ends with lint + typecheck + tests, a list of changed files, a li
   - Photos are not stored; the transcribed text is (shown as "What was written").
   - Refill reminders apply to courses of 28+ days, 7 days before they run out.
 
+- **M3 done** (2 Dec): scheme matcher (may be eligible / ask your VHN when a fact is unknown / hidden; confirmed conditions only; NTEP never on family screens; never summed), Muthulakshmi Reddy 5-stage tracker, checkup engine (ANC, tests, Td, PMSMA days, IFA/calcium from the LMP; UIP vaccines, Vitamin A, deworming, growth from the date of birth; NCD checks only for confirmed diabetes/BP), family timeline with overdue reasons, Home "Next checkup", "Ask my VHN" → worker task, health QR + printable card, text size and read-aloud speed, "Delete my family's data".
+  - Erasure deletes the family's audit-log lines too and leaves one anonymous "data.erased" line; confirm this matches the PHC's record-keeping rules.
+
 ## 0. Decisions this plan assumes
 
 | # | Decision | Why |

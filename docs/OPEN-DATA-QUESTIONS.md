@@ -57,6 +57,8 @@ Every record in `data/` is `needs_verification` until a named person checks it. 
 | Facts the match rules need | Household flags `cmchis_card`, `pmjay_eligible`, `bpl_income`, `farmer_registered` must be recorded by the health worker; unknown = "Ask your VHN", never a match |
 | Anaemia Mukt Bharat for lactating mothers | No "lactating" status in the data model yet |
 | Every scheme record | Source is the PRD / research report; each needs checking against its official portal (`last_verified` is null) |
+| Muthulakshmi Reddy stage dates | The tracker's received / expected dates are demo values (stage month from the PRD, day offsets invented). The real status comes from PICME; no sync until M8 |
+| Grace period before "overdue" | One-off checks without a window turn overdue 28 days after the due date; repeating checks after 28 days or the interval, whichever is shorter (`src/lib/checkups/schedule.ts`). Needs MO confirmation |
 
 ## Product decisions that change the PRD
 

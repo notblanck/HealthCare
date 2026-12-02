@@ -1,11 +1,11 @@
 import { addDays, diffDays, dosesForDay, isLate, logIndex, logKey, type DoseLog, type Item } from "./schedule";
 import { clock, dateDay } from "./format";
 
-export type Todo = { key: string; memberId: string; kind: "review" | "late_dose" | "task" | "refill"; text: string; href: string };
+export type Todo = { key: string; memberId: string; kind: "review" | "late_dose" | "checkup" | "task" | "refill"; text: string; href: string; overdue?: boolean };
 
 type RxLike = { id: string; patient_id: string; issued_on: string; prescription_items: (Item & { needs_review: boolean })[] };
 
-const RANK: Record<Todo["kind"], number> = { review: 0, late_dose: 1, task: 2, refill: 3 };
+const RANK: Record<Todo["kind"], number> = { review: 0, late_dose: 1, checkup: 2, task: 3, refill: 4 };
 
 /**
  * Home's "What to do now" (PRD §3.5): the top three things for the family,
@@ -21,6 +21,7 @@ export function whatToDoNow(input: {
   now: string;
   refillMinDays: number;
   refillNoticeDays: number;
+  checkups?: { memberId: string; ruleId: string; name: string; status: string; windowEnd: string | null }[];
 }): Todo[] {
   const { members, rx, logs, actions, today, now } = input;
   const name = (id: string) => members.find((m) => m.id === id)?.name ?? "";
@@ -46,10 +47,17 @@ export function whatToDoNow(input: {
     }
   }
 
+  for (const c of input.checkups ?? []) {
+    if (c.status !== "overdue" && c.status !== "due") continue;
+    const text = c.status === "overdue" ? `${name(c.memberId)}: ${c.name} is overdue${c.windowEnd ? `. It was due by ${dateDay(c.windowEnd)}.` : "."}` : `${name(c.memberId)}: ${c.name} is due now.`;
+    out.push({ key: `checkup-${c.memberId}-${c.ruleId}`, memberId: c.memberId, kind: "checkup", href: `/b/checkups?m=${c.memberId}`, text, overdue: c.status === "overdue" });
+  }
+
   for (const a of actions) {
     if (a.owner === "worker") continue;
     out.push({ key: `task-${a.id}`, memberId: a.member_id, kind: "task", href: `/b?m=${a.member_id}`, text: a.text });
   }
 
-  return out.sort((a, b) => RANK[a.kind] - RANK[b.kind]).slice(0, 3);
+  const rank = (t: Todo) => RANK[t.kind] + (t.kind === "checkup" && !t.overdue ? 0.5 : 0);
+  return out.sort((a, b) => rank(a) - rank(b)).slice(0, 3);
 }

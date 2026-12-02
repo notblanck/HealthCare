@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { cookies } from "next/headers";
 import { DemoBanner } from "@/components/DemoBanner";
+import { TEXT_SIZES, type TextSize } from "@/lib/display";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -22,9 +24,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // text size chosen on the Family tab (per phone)
+  const size = (await cookies()).get("scripd_text")?.value as TextSize | undefined;
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`} style={size && TEXT_SIZES[size] ? { fontSize: TEXT_SIZES[size] } : undefined}>
       <body className="flex min-h-full flex-col">
         <DemoBanner />
         {children}

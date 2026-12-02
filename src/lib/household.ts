@@ -13,7 +13,11 @@ const MEMBER_COLS = "id, name, sex, persona, dob, birth_year, lmp_date, edd, obs
 export const loadHousehold = cache(async (householdId: string) => {
   const supabase = await createClient();
   const [{ data: hh }, { data: members }] = await Promise.all([
-    supabase.from("households").select("id, village, area_id, areas(key, sub_centre_key, phc_key, block), workers!households_assigned_worker_id_fkey(name, kind)").eq("id", householdId).single(),
+    supabase
+      .from("households")
+      .select("id, village, area_id, cmchis_card, pmjay_eligible, bpl_income, farmer_registered, areas(key, sub_centre_key, phc_key, block), workers!households_assigned_worker_id_fkey(name, kind)")
+      .eq("id", householdId)
+      .single(),
     supabase.from("patients").select(MEMBER_COLS).eq("household_id", householdId).order("dob", { ascending: true }),
   ]);
   const area = hh?.areas as unknown as { key: string; sub_centre_key: string; phc_key: string; block: string } | null;
@@ -21,6 +25,12 @@ export const loadHousehold = cache(async (householdId: string) => {
   return {
     today: istToday(),
     village: hh?.village ?? "",
+    flags: {
+      cmchis_card: (hh?.cmchis_card ?? null) as boolean | null,
+      pmjay_eligible: (hh?.pmjay_eligible ?? null) as boolean | null,
+      bpl_income: (hh?.bpl_income ?? null) as boolean | null,
+      farmer_registered: (hh?.farmer_registered ?? null) as boolean | null,
+    },
     members: (members ?? []) as Member[],
     worker,
     subCentre: area ? facilityById(area.sub_centre_key) : null,

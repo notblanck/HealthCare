@@ -7,8 +7,8 @@ import { ComingSoon } from "@/components/ComingSoon";
 
 export const metadata = { title: "Sign in" };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const { next } = await searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; erased?: string }> }) {
+  const { next, erased } = await searchParams;
   const supabase = await createClient();
   const { data } = await supabase.from("demo_accounts").select("email, role, label, hint, sort").order("sort").order("email");
 
@@ -19,6 +19,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="mx-auto my-auto w-full max-w-[26rem] py-10">
           <h1 className="text-[2rem] font-semibold leading-tight tracking-[-0.03em]">Sign in to the demo</h1>
           <p className="mt-2 text-muted">Pick a role and a demo user. Every demo account uses PIN 123456.</p>
+          {erased && (
+            <p role="status" className="mt-4 rounded-xl bg-pos-soft px-4 py-3 font-medium text-pos">
+              Your family&rsquo;s data and login were deleted ✓
+            </p>
+          )}
           {next && <p className="mt-4 rounded-xl bg-rx-soft px-4 py-3 text-[0.875rem] font-medium text-rx">Sign in to open the prescription you scanned.</p>}
           <LoginForm accounts={(data ?? []) as DemoAccount[]} next={next ?? null} />
           <p className="mt-8 border-t border-line pt-5 text-[0.875rem] leading-relaxed text-muted">

@@ -3,6 +3,8 @@ import { ArrowRight, CalendarCheck, Check, Landmark, ListTodo, Pill, QrCode, Sca
 import { requireRole } from "@/lib/auth";
 import { loadHousehold } from "@/lib/household";
 import { loadFamilyMeds, REFILL_MIN_DAYS, REFILL_NOTICE_DAYS, schedulable } from "@/lib/family-meds";
+import { familyTimeline, loadFamilyRecords } from "@/lib/family-facts";
+import { EventRow } from "@/components/checkups/EventRow";
 import { whatToDoNow } from "@/lib/whattodo";
 import { ageText, pregnancyWeeks } from "@/lib/members";
 import { dosesForDay, istNow, logIndex, logKey, qtyLabel } from "@/lib/schedule";
@@ -10,7 +12,6 @@ import { clock, greeting, weekday } from "@/lib/format";
 import { logMemberDose } from "@/app/actions/medicines";
 import { PersonaBadge } from "@/components/Persona";
 import { ComingSoon } from "@/components/ComingSoon";
-import { Building } from "@/components/Building";
 import { Speak } from "@/components/Speak";
 import { DoseTimeline } from "@/components/patient/DoseTimeline";
 
@@ -33,7 +34,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const me = family.find((x) => x.name === profile.display_name) ?? family[0];
   const member = family.find((x) => x.id === m) ?? me;
 
-  const data = await loadFamilyMeds(family.map((x) => x.id), hh.today);
+  const [data, rec] = await Promise.all([loadFamilyMeds(family.map((x) => x.id), hh.today), loadFamilyRecords(family.map((x) => x.id))]);
+  const timeline = familyTimeline(family, rec.completions, rec.conditions, hh.today);
+  const nextCheckup = timeline.find((e) => ["overdue", "due", "upcoming"].includes(e.status));
   const todos = whatToDoNow({
     members: family,
     rx: data.rx,
@@ -43,6 +46,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
     now,
     refillMinDays: REFILL_MIN_DAYS,
     refillNoticeDays: REFILL_NOTICE_DAYS,
+    checkups: timeline,
   });
   const doses = dosesForDay(schedulable(data.rx.filter((r) => r.patient_id === member.id)), hh.today);
   const idx = logIndex(data.logs);
@@ -135,7 +139,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         </div>
       )}
 
-      <Building what="Next checkup for each family member" />
+      {nextCheckup && (
+        <section aria-labelledby="next-h" className="space-y-2">
+          <div className="flex items-baseline justify-between">
+            <h2 id="next-h" className="text-[1.125rem] font-semibold">
+              Next checkup
+            </h2>
+            <Link href="/b/checkups" className="inline-flex min-h-11 items-center font-medium text-accent underline">
+              All checkups
+            </Link>
+          </div>
+          <EventRow e={nextCheckup} who={family.find((x) => x.id === nextCheckup.memberId)!.name} persona={family.find((x) => x.id === nextCheckup.memberId)!.persona} />
+        </section>
+      )}
 
       <Link href="/b/family" className="btn btn-secondary w-full">
         <QrCode className="size-5" aria-hidden /> Show my health QR

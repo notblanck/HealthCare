@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Square, Volume2 } from "lucide-react";
+import { VOICE_RATE } from "@/lib/display";
 
 const noop = () => () => {};
 
@@ -36,7 +37,7 @@ export function Speak({ text, label = "Read aloud" }: { text: string; label?: st
     }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-IN";
-    u.rate = 0.9;
+    u.rate = /(?:^|; )scripd_voice=slow/.test(document.cookie) ? VOICE_RATE.slow : VOICE_RATE.normal;
     const voice = s.getVoices().find((v) => v.lang === "en-IN") ?? s.getVoices().find((v) => v.lang.startsWith("en"));
     if (voice) u.voice = voice;
     u.onend = () => setSpeaking(false);

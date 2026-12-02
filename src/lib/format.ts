@@ -6,6 +6,11 @@ const asDate = (d: string | Date) => (typeof d === "string" && /^\d{4}-\d{2}-\d{
 export const dateShort = (d: string | Date) => asDate(d).toLocaleDateString(L, { timeZone: TZ, day: "numeric", month: "short" });
 export const dateLong = (d: string | Date) => asDate(d).toLocaleDateString(L, { timeZone: TZ, day: "numeric", month: "short", year: "numeric" });
 export const dateDay = (d: string | Date) => asDate(d).toLocaleDateString(L, { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+/** "Sat, 28 Nov" this year, "Wed, 28 Jul 2027" in any other year. */
+export const dateSmart = (d: string | Date) =>
+  asDate(d).toLocaleDateString(L, { timeZone: TZ }).slice(-4) === new Date().toLocaleDateString(L, { timeZone: TZ }).slice(-4)
+    ? dateDay(d)
+    : asDate(d).toLocaleDateString(L, { timeZone: TZ, weekday: "short", day: "numeric", month: "short", year: "numeric" });
 export const weekday = (d: string | Date = new Date()) => asDate(d).toLocaleDateString(L, { timeZone: TZ, weekday: "long", day: "numeric", month: "long" });
 export const time = (d: string | Date) => new Date(d).toLocaleTimeString(L, { timeZone: TZ, hour: "numeric", minute: "2-digit" }).toUpperCase();
 export const dateTime = (d: string | Date) => `${dateShort(d)}, ${time(d)}`;

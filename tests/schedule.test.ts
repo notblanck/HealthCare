@@ -136,4 +136,24 @@ describe("What to do now", () => {
     expect(todos[1].text).toMatch(/Murugan: Metformin, after breakfast. Due since 8:30 AM/);
     expect(todos[2].text).toMatch(/Kavitha’s Iron \+ Folic acid runs out on Sat, 5 Dec/);
   });
+
+  it("an overdue checkup ranks after late doses and before refills", async () => {
+    const { whatToDoNow } = await import("@/lib/whattodo");
+    const todos = whatToDoNow({
+      members: [{ id: "n", name: "Nila" }],
+      rx: [],
+      logs: [],
+      actions: [],
+      today: "2026-12-02",
+      now: "12:00",
+      refillMinDays: 28,
+      refillNoticeDays: 7,
+      checkups: [
+        { memberId: "n", ruleId: "uip_16m", name: "16–24 month vaccines", status: "due", windowEnd: "2027-08-01" },
+        { memberId: "n", ruleId: "uip_9m", name: "9–12 month vaccines", status: "overdue", windowEnd: "2026-10-01" },
+        { memberId: "n", ruleId: "uip_5y", name: "5–6 year vaccine", status: "upcoming", windowEnd: null },
+      ],
+    });
+    expect(todos.map((t) => t.text)).toEqual(["Nila: 9–12 month vaccines is overdue. It was due by Thu, 1 Oct.", "Nila: 16–24 month vaccines is due now."]);
+  });
 });
