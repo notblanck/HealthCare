@@ -9,6 +9,7 @@ Scripd is the healthcare sibling of Sortd (UPI for waste collection). UPI turned
 Paper prescriptions from any doctor work too: photograph the slip, AI reads it, the patient checks every line, and it is saved as "read by AI, not verified".
 
 - Live demo: **https://scripd-lake.vercel.app** (demo PIN `123456`)
+- **Now evolving into a family health wallet for Thiruvallur district** (60+ adults, pregnant women, children under 10, and a frontline-worker app). Spec: [docs/PRD-thiruvallur.md](docs/PRD-thiruvallur.md) · plan and progress: [docs/PLAN-M1-M5.md](docs/PLAN-M1-M5.md) · open data questions: [docs/OPEN-DATA-QUESTIONS.md](docs/OPEN-DATA-QUESTIONS.md). English only.
 - Code: https://github.com/notblanck/HealthCare
 
 > **Prototype — demo data only. Not medical advice.** Every patient, doctor, clinic, pharmacy and phone number is fictional. See `/about` for what is real and what is mocked.
@@ -65,7 +66,17 @@ Apply `supabase/migrations/*.sql` in filename order, then `supabase/seed.sql` (S
 select scripd_private.seed_demo();
 ```
 
-It regenerates everything relative to today (India time), including dose history.
+It regenerates everything relative to today (India time), including dose history. To reset both the Tiruppur demo and the Thiruvallur families:
+
+```sql
+select scripd_private.seed_all();
+```
+
+The Thiruvallur seed (`supabase/seed-thiruvallur.sql`) is generated from `data/thiruvallur/demo-users.json` with `npm run gen:seed`; a test fails if they drift apart.
+
+### Reference data (`data/`) and the guardrail check
+
+Schemes, facilities, schedules, vital-sign rules, danger signs, drugs, shorthand and condition maps live in `data/` as JSON. Every record carries `source`, `source_url`, `last_verified` and `status`. `npm run check:data` validates them (schemas in `src/data/schemas.ts`, generated JSON Schemas in `data/schema/`) and runs before every build and in CI. With `SCRIPD_BUILD=production` it fails while any record is `needs_verification`, so only the demo build can deploy until a medical officer and pharmacist sign off.
 
 ### Reading paper prescriptions (AI)
 

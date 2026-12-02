@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: {
+    // "demo" (default) shows "Being checked" on unverified data; "production" builds are blocked by
+    // scripts/check-data.mts while any record is needs_verification (PRD guardrail 10)
+    NEXT_PUBLIC_SCRIPD_BUILD: process.env.SCRIPD_BUILD === "production" ? "production" : "demo",
+  },
   turbopack: {
     rules: {
       "*.css": {

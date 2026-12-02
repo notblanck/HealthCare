@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "./supabase/server";
 
-export type Role = "patient" | "doctor" | "pharmacy";
+export type Role = "beneficiary" | "worker" | "patient" | "doctor" | "pharmacy";
 
 export type Profile = {
   user_id: string;
@@ -12,15 +12,19 @@ export type Profile = {
   patient_id: string | null;
   doctor_id: string | null;
   pharmacy_id: string | null;
+  household_id: string | null;
+  worker_id: string | null;
 };
 
 export const HOME: Record<Role, string> = {
+  beneficiary: "/b",
+  worker: "/w",
   patient: "/patient",
   doctor: "/doctor",
   pharmacy: "/pharmacy",
 };
 
-export const ROLE_LABEL: Record<Role, string> = { patient: "Patient", doctor: "Doctor", pharmacy: "Pharmacy" };
+export const ROLE_LABEL: Record<Role, string> = { beneficiary: "Family", worker: "Health worker", patient: "Patient", doctor: "Doctor", pharmacy: "Pharmacy" };
 
 /** The signed-in user's profile (or null). Cached per request. */
 export const getProfile = cache(async (): Promise<Profile | null> => {

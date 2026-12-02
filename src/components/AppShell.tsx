@@ -19,12 +19,26 @@ export function AppShell({ home, nav, right, children }: { home: string; nav: Na
           {right}
           <SignOutButton />
         </header>
-        <main className="flex-1 px-4 pb-8 pt-5">{children}</main>
+        <main id="main" className="flex-1 px-4 pb-8 pt-5">{children}</main>
         {nav.length > 0 && <MobileNav items={nav} />}
       </div>
     </div>
   );
 }
+
+export const BENEFICIARY_NAV: NavItem[] = [
+  { href: "/b", label: "Home", icon: "home" },
+  { href: "/b/medicines", label: "Medicines", icon: "meds" },
+  { href: "/b/schemes", label: "Schemes", icon: "schemes" },
+  { href: "/b/checkups", label: "Checkups", icon: "checkups" },
+  { href: "/b/family", label: "Family", icon: "family" },
+];
+
+export const WORKER_NAV: NavItem[] = [
+  { href: "/w", label: "Today", icon: "today" },
+  { href: "/w/scan", label: "Scan & update", icon: "scan" },
+  { href: "/w/area", label: "My area", icon: "area" },
+];
 
 export const PATIENT_NAV: NavItem[] = [
   { href: "/patient", label: "Today", icon: "home" },
