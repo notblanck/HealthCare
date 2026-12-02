@@ -1,0 +1,9 @@
+{
+  "name": "Scripd — UPI for prescriptions",
+  "short_name": "Scripd",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f4f6",
+  "theme_color": "#0c0c10",
+  "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
