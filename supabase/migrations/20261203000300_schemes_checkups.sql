@@ -104,6 +104,8 @@ begin
   delete from public.households where id = v_household;              -- cascades the family's login profile
   insert into public.audit_log (actor, actor_role, action, member_id, detail)
   values (null, 'beneficiary', 'data.erased', null, jsonb_build_object('members', n));
+  -- the demo sign-in list names the family too
+  delete from public.demo_accounts where email in (select email from auth.users where id = any (v_users));
   delete from auth.users where id = any (v_users);
   return n;
 end;

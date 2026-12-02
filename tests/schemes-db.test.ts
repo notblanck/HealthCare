@@ -63,10 +63,11 @@ describe("Delete my family's data (DPDP Act 2023)", () => {
               (select count(*)::int from households where id = $1) households,
               (select count(*)::int from prescriptions p where not exists (select 1 from patients x where x.id = p.patient_id)) orphan_rx,
               (select count(*)::int from scheme_stages) stages,
-              (select count(*)::int from auth.users where email = 'kavitha@scripd.example') logins`,
+              (select count(*)::int from auth.users where email = 'kavitha@scripd.example') logins,
+              (select count(*)::int from demo_accounts where email = 'kavitha@scripd.example') listed`,
       [hh.id],
     );
-    expect(left).toEqual({ members: 0, households: 0, orphan_rx: 0, stages: 0, logins: 0 });
+    expect(left).toEqual({ members: 0, households: 0, orphan_rx: 0, stages: 0, logins: 0, listed: 0 });
     const audit = await one<{ action: string; member_id: string | null; actor: string | null }>(db, `select action, member_id, actor from audit_log order by id desc limit 1`);
     expect(audit).toEqual({ action: "data.erased", member_id: null, actor: null });
     // Murugan's family is untouched
