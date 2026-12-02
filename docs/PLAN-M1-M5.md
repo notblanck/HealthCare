@@ -8,6 +8,15 @@ Each milestone ends with lint + typecheck + tests, a list of changed files, a li
 - **Approved:** the plan with the recommended defaults for Q1–Q7.
 - **English only (overrides the PRD):** no Tamil, no language picker, no i18n layer, no Tamil font. This replaces PRD §3.1 (language first), §3.4 (Tamil primary, i18n files), the Tamil parts of guardrails 6 and 12, the Tamil acceptance check in §7, and Q5. Display text lives in English in the `data/` files next to its source. The speaker button reads aloud in English (`en-IN`). The review pack is the clinical sheet only (there is no `tamil-strings.csv`).
 
+## Progress
+
+- **M0 done** (2 Dec): audit, this plan.
+- **M1 done** (2 Dec): data + guardrail CI, households/consent/audit, English-only family and worker shells.
+- **M2 done** (2 Dec): deterministic decoder (shorthand + drug list, confidence ≥ 0.85, unclear lines never guessed), transcription-only OCR, written Dx vs suggestions from medicines, sensitive prescriptions hidden from family logins, Medicines tab (photo / type / samples → review next to the original → "Reminders set ✓" → calendar file), Home ("What to do now", today's doses per member, read-aloud), "Something looks wrong?" → worker task.
+  - Deferred to M4 as planned: the worker's "Probable T2DM, HTN — confirm" view (data is stored now).
+  - Photos are not stored; the transcribed text is (shown as "What was written").
+  - Refill reminders apply to courses of 28+ days, 7 days before they run out.
+
 ## 0. Decisions this plan assumes
 
 | # | Decision | Why |

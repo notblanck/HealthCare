@@ -72,6 +72,29 @@ describe("prescription decoder", () => {
     expect(d.otherLines).toEqual(["Dr. K. Ramesh MBBS", "Avoid spicy food, tea on empty stomach.", "Review after 2 weeks"]);
   });
 
+  it("decodes a real transcription of a paper slip (Gemini output, verbatim)", () => {
+    const lines = [
+      "Dr. K. Ramesh MBBS",
+      "Reg. 55120 - Sri Sai Clinic, Erode",
+      "Date: 28/11/2026 Name: Ravi C, 46/M",
+      "Dx: Acid peptic disease",
+      "Rx",
+      "1) Tab Pantoprazole 40mg 1-0-0 AC x 14 days",
+      "2) Tab Domperidone 10mg 1-0-1 AC x 7 days",
+      "3) Syp Sucralfate 10ml 1-1-1 PC x 1 wk",
+      "Avoid spicy food, tea on empty stomach.",
+      "Review after 2 weeks",
+    ];
+    const d = decode(lines.join("\n"));
+    expect(d.medicines.map((m) => [m.status, m.drug?.id ?? null, m.food, m.days])).toEqual([
+      ["matched", "pantoprazole", "before", 14],
+      ["matched", "domperidone", "before", 7],
+      ["needs_review", null, "after", 7],
+    ]);
+    expect(d.diagnosis?.conditions).toEqual([]);
+    expect(d.otherLines).toHaveLength(6);
+  });
+
   it("similarity is 1 for equal names and drops with edits", () => {
     expect(similarity("Metformin", "metformin")).toBe(1);
     expect(similarity("Metfornin", "Metformin")).toBeGreaterThanOrEqual(0.85);

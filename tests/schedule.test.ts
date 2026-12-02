@@ -108,3 +108,32 @@ describe("paper prescription → original patient app review form", () => {
     expect(form.items[1]).toMatchObject({ name: "Tab Gl[?]ide 1-0-0", uncertain: true });
   });
 });
+
+describe("What to do now", () => {
+  it("puts unclear lines first, then late doses, then refills due within 7 days, and keeps the top 3", async () => {
+    const { whatToDoNow } = await import("@/lib/whattodo");
+    const base = { name: "X", strength: null, form: "tablet", dose: "1 tablet", afternoon: 0, sos: false, food: "after" as const, instructions: null, purpose: null, needs_review: false };
+    const today = "2026-12-02";
+    const rx = [
+      { id: "r1", patient_id: "m1", issued_on: "2026-11-05", prescription_items: [{ ...base, id: "ifa", name: "Iron + Folic acid", morning: 1, night: 0, start_on: "2026-11-05", days: 30, end_on: "2026-12-04" }] },
+      { id: "r2", patient_id: "m2", issued_on: "2026-12-02", prescription_items: [
+        { ...base, id: "met", name: "Metformin", morning: 1, night: 1, start_on: "2026-12-02", days: 30, end_on: "2026-12-31" },
+        { ...base, id: "bad", name: "Tab Gl[?]ide", morning: 0, night: 0, start_on: "2026-12-02", days: null, end_on: null, needs_review: true },
+      ] },
+    ];
+    const todos = whatToDoNow({
+      members: [{ id: "m1", name: "Kavitha" }, { id: "m2", name: "Murugan" }],
+      rx,
+      logs: [{ item_id: "ifa", dose_on: today, slot: "morning", status: "taken" }],
+      actions: [{ id: "a1", member_id: "m2", text: "Worker task", owner: "worker" }],
+      today,
+      now: "12:00",
+      refillMinDays: 28,
+      refillNoticeDays: 7,
+    });
+    expect(todos.map((t) => t.kind)).toEqual(["review", "late_dose", "refill"]);
+    expect(todos[0].text).toMatch(/1 line on Murugan’s prescription could not be read/);
+    expect(todos[1].text).toMatch(/Murugan: Metformin, after breakfast. Due since 8:30 AM/);
+    expect(todos[2].text).toMatch(/Kavitha’s Iron \+ Folic acid runs out on Sat, 5 Dec/);
+  });
+});

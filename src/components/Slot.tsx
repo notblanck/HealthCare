@@ -3,11 +3,11 @@ import type { Slot } from "@/lib/schedule";
 
 const STYLE: Record<Slot, { icon: typeof Sun; cls: string; name: string }> = {
   morning: { icon: Sunrise, cls: "bg-morning-soft text-morning", name: "Morning" },
-  afternoon: { icon: Sun, cls: "bg-afternoon-soft text-afternoon", name: "Afternoon" },
+  afternoon: { icon: Sun, cls: "bg-afternoon-soft text-afternoon", name: "Noon" },
   night: { icon: Moon, cls: "bg-night-soft text-night", name: "Night" },
 };
 
-export const SLOT_NAME: Record<Slot, string> = { morning: "Morning", afternoon: "Afternoon", night: "Night" };
+export const SLOT_NAME: Record<Slot, string> = { morning: "Morning", afternoon: "Noon", night: "Night" };
 
 export function SlotIcon({ slot, className = "size-9" }: { slot: Slot; className?: string }) {
   const s = STYLE[slot];

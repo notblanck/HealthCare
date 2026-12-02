@@ -42,6 +42,9 @@ Every record in `data/` is `needs_verification` until a named person checks it. 
 | Low-sugar (< 70 mg/dL) first-aid card | `vital-rules.json` → `low_sugar_card` | Content not supplied; will show "Not yet available" |
 | Danger-sign lists | `danger-signs.json` | From PRD guardrail 4; needs sign-off |
 | All schedules | `schedules.json` | `approved_by` / `approved_on` are null |
+| Reminder clock times | `src/lib/schedule.ts` → `slotTime` | Meals assumed at 8:00, 13:00, 20:00; "before food" 30 min earlier, "after food" 30 min later, empty stomach 6:30 AM / 10 PM. Should these be configurable per family? |
+| Which medicines get a refill reminder | `src/lib/family-meds.ts` | Courses of 28 days or more, 7 days before they run out (PRD §4.3 says "refill reminder 7 days before medicines run out" for elders with diabetes/BP) |
+| Decoder confidence threshold 0.85 and name matching | `src/lib/rx/decode.ts` | From PRD guardrail 2; a one-letter OCR slip in a 9-letter name still matches. A pharmacist should test it on real slips |
 
 ## Schemes: details the PRD does not give
 

@@ -76,7 +76,7 @@ export function slotLabel(slot: Slot, food: Food): string {
     case "empty":
       return slot === "morning" ? "On waking, empty stomach" : slot === "night" ? "At bedtime, empty stomach" : "Empty stomach";
     default:
-      return slot === "morning" ? "Morning" : slot === "afternoon" ? "Afternoon" : "Night";
+      return slot === "morning" ? "Morning" : slot === "afternoon" ? "Noon" : "Night";
   }
 }
 

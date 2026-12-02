@@ -12,7 +12,16 @@ type Status = "taken" | "skipped";
  * Today's doses by time of day. Tapping "Taken" logs it at once (optimistic),
  * so the list works like ticking off a checklist.
  */
-export function DoseTimeline({ doses, initial, today, now }: { doses: Dose[]; initial: Record<string, Status>; today: string; now: string }) {
+type LogInput = { itemId: string; day: string; slot: Slot | "sos"; status: Status | null };
+
+export function DoseTimeline({ doses, initial, today, now, logAction = logDose, title = "Today’s medicines" }: {
+  doses: Dose[];
+  initial: Record<string, Status>;
+  today: string;
+  now: string;
+  logAction?: (i: LogInput) => Promise<unknown>;
+  title?: string;
+}) {
   const [logs, setLog] = useOptimistic(initial, (s, a: { key: string; status: Status | null }) => {
     const n = { ...s };
     if (a.status) n[a.key] = a.status;
@@ -25,7 +34,7 @@ export function DoseTimeline({ doses, initial, today, now }: { doses: Dose[]; in
     const key = logKey(d.item.id, today, d.slot);
     start(async () => {
       setLog({ key, status });
-      await logDose({ itemId: d.item.id, day: today, slot: d.slot, status });
+      await logAction({ itemId: d.item.id, day: today, slot: d.slot, status });
     });
   }
 
@@ -35,8 +44,8 @@ export function DoseTimeline({ doses, initial, today, now }: { doses: Dose[]; in
   return (
     <section aria-labelledby="today-h">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 id="today-h" className="text-[1.0625rem] font-semibold">
-          Today&rsquo;s medicines
+        <h2 id="today-h" className="text-[1.125rem] font-semibold">
+          {title}
         </h2>
         <span className="num text-[0.8125rem] text-muted">
           {done} of {doses.length} taken
@@ -70,7 +79,7 @@ export function DoseTimeline({ doses, initial, today, now }: { doses: Dose[]; in
                       {st === "skipped" && <p className="mt-1 text-[0.75rem] font-semibold text-muted">Skipped</p>}
                     </div>
                     {st ? (
-                      <button type="button" onClick={() => mark(d, null)} className="btn btn-ghost btn-sm" aria-label={`Undo ${d.item.name}`}>
+                      <button type="button" onClick={() => mark(d, null)} className="btn btn-ghost size-14 px-0" aria-label={`Undo ${d.item.name}`}>
                         {st === "taken" ? (
                           <span className="grid size-7 place-items-center rounded-full bg-pos text-white">
                             <Check className="size-4" strokeWidth={3} aria-hidden />
@@ -81,11 +90,11 @@ export function DoseTimeline({ doses, initial, today, now }: { doses: Dose[]; in
                       </button>
                     ) : (
                       <div className="flex shrink-0 gap-1.5">
-                        <button type="button" onClick={() => mark(d, "skipped")} className="btn btn-secondary btn-sm size-9 px-0" aria-label={`Skip ${d.item.name}`} title="Skip">
-                          <X className="size-4" aria-hidden />
+                        <button type="button" onClick={() => mark(d, "skipped")} className="btn btn-secondary size-14 px-0" aria-label={`Skip ${d.item.name}`} title="Skip">
+                          <X className="size-5" aria-hidden />
                         </button>
-                        <button type="button" onClick={() => mark(d, "taken")} className="btn btn-primary btn-sm">
-                          <Check className="size-4" aria-hidden /> Taken
+                        <button type="button" onClick={() => mark(d, "taken")} className="btn btn-primary">
+                          <Check className="size-5" aria-hidden /> Taken
                         </button>
                       </div>
                     )}

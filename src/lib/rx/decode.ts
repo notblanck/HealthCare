@@ -132,7 +132,8 @@ export function createDecoder(dict: Dictionaries) {
       const byStrength = top.filter((d) => d.strengths.some((s) => firstNumber(s) === strengthNum));
       if (byStrength.length) top = byStrength;
     }
-    if (top.length > 1) return { drug: null, score: best, reason: `could be more than one medicine (${top.map((d) => `${d.generic} ${d.form}`).join(" / ")})` };
+    // no candidate names: listing them would amount to suggesting a guess (guardrail 2)
+    if (top.length > 1) return { drug: null, score: best, reason: "could be more than one medicine" };
     return { drug: top[0], score: best, reason: best < MIN_CONFIDENCE ? "medicine name not clear" : null };
   }
 
